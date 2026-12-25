@@ -699,3 +699,66 @@ a.ann-work {
     color: inherit;
   }
 }
+
+// Portada en celulares. La red incrustada pasa a ser una vista previa: así el
+// dedo desplaza la página y no el grafo. Los mismos cortes están en
+// sigma-viz/css/style.css (allí el ancho es el del iframe).
+.red-portada-abrir { display: none; }
+
+@media (max-width: 767px), (pointer: coarse) and (max-height: 440px) {
+  .red-portada {
+    position: relative;
+
+    iframe {
+      display: block;
+      height: 500px;
+      pointer-events: none;
+    }
+  }
+
+  .red-portada-abrir {
+    display: flex;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 14px;
+    border: 0;
+    text-decoration: none;
+
+    &:hover { background: none; }
+
+    span {
+      padding: 10px 20px;
+      border-radius: 22px;
+      background: $burgundy;
+      box-shadow: 0 2px 10px rgba(43, 40, 38, .25);
+      color: $white;
+      font-size: 16px;
+    }
+  }
+
+  .red-portada-acceso { display: none; }
+}
+
+@media (pointer: coarse) and (max-height: 440px) {
+  .red-portada iframe { height: 300px; }
+}
+
+// Portada en celulares: menos blanco arriba y texto sin justificar.
+@media (max-width: 767px) {
+  .header-text {
+    margin-top: 0;
+    margin-bottom: 0;
+
+    .header-title { margin-top: 0; }
+    .clearfix { margin-bottom: 0; }
+
+    p,
+    ~ div p { text-align: left; }
+    ~ div .py-2:first-child { padding-top: 0; }
+  }
+}

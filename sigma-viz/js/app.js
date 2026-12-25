@@ -49,13 +49,20 @@
     "Sweden": "Suecia", "Norway": "Noruega", "Unknown": "Desconocido",
   };
 
+  // Celulares: el mismo corte está en css/style.css.
+  var COMPACT = window.matchMedia("(max-width: 640px), (pointer: coarse) and (max-height: 440px)");
+  var UPRIGHT = window.matchMedia("(orientation: portrait)");
+  // Distancia, en píxeles, a la que un toque alcanza a la figura más cercana.
+  var TOUCH_RADIUS = 22;
+
   var renderer = null;
   var graph = null;
   var graphData = null;
   var colorMode = "community";
   var hoveredNode = null;
   var selectedNode = null;
-  var hoveredNeighbors = null;
+  var focusNeighbors = new Set();
+  var upright = false;
   var activeIssues = new Set();
   var minDegree = 1;
   var nodeLabels = [];
@@ -71,6 +78,7 @@
   fetch("data/sigma_graph.json")
     .then(function (res) { return res.json(); })
     .then(function (data) { return passagesReady.then(function () { return data; }); })
+    .then(function (data) { return containerReady().then(function () { return data; }); })
     .then(function (data) {
       graphData = data;
       initGraph(data);
@@ -83,6 +91,17 @@
       document.getElementById("sigma-container").textContent =
         "Error al cargar los datos del grafo. Asegurate de que sigma_graph.json existe en data/.";
     });
+
+  /** Sigma falla si el iframe de la portada todavía no tiene tamaño. */
+  function containerReady() {
+    var container = document.getElementById("sigma-container");
+    return new Promise(function (resolve) {
+      (function check() {
+        if (container.clientWidth && container.clientHeight) resolve();
+        else setTimeout(check, 100);
+      })();
+    });
+  }
 
   function initGraph(data) {
     graph = new graphology.Graph();
@@ -101,7 +120,9 @@
       }
     });
 
+    turnGraph();
     renderer = RedSitio.create(graph, {
+      upright: function () { return upright; },
       container: document.getElementById("sigma-container"),
       nodeReducer: nodeReducer,
       edgeReducer: edgeReducer,
@@ -109,28 +130,36 @@
 
     renderer.on("enterNode", function (e) {
       hoveredNode = e.node;
-      hoveredNeighbors = new Set(graph.neighbors(e.node));
-      renderer.refresh();
+      updateFocus();
     });
 
     renderer.on("leaveNode", function () {
       hoveredNode = null;
-      hoveredNeighbors = null;
-      renderer.refresh();
+      updateFocus();
+    });
+
+    [COMPACT, UPRIGHT].forEach(function (query) {
+      query.addEventListener("change", function () {
+        containerReady().then(function () {
+          turnGraph();
+          updateFocus();
+        });
+      });
     });
 
     renderer.on("clickNode", function (e) {
+      if (COMPACT.matches) return selectSearchResult(e.node);
       selectedNode = e.node;
       showDetailPanel(e.node);
       history.replaceState(null, "", "?node=" + encodeURIComponent(e.node));
       renderer.refresh();
     });
 
-    renderer.on("clickStage", function () {
-      selectedNode = null;
-      hideDetailPanel();
+    renderer.on("clickStage", function (e) {
+      var near = COMPACT.matches && nearestNode(e.event.x, e.event.y);
+      if (near) return selectSearchResult(near);
+      closeDetail();
       history.replaceState(null, "", window.location.pathname);
-      renderer.refresh();
     });
 
     nodeLabels = [];
@@ -140,9 +169,53 @@
     nodeLabels.sort(function (a, b) { return a.label.localeCompare(b.label); });
   }
 
+  /** En una pantalla vertical el grafo, que es apaisado, se gira un cuarto. */
+  function turnGraph() {
+    var turn = COMPACT.matches && UPRIGHT.matches;
+    if (turn === upright) return;
+    upright = turn;
+    graph.forEachNode(function (key, a) {
+      graph.mergeNodeAttributes(key, turn ? { x: a.y, y: -a.x } : { x: -a.y, y: a.x });
+    });
+  }
+
+  /** Sin mouse no hay figura señalada: en celulares se destaca la elegida. */
+  function focusNode() {
+    return COMPACT.matches ? selectedNode : hoveredNode;
+  }
+
+  function updateFocus() {
+    var node = focusNode();
+    focusNeighbors = new Set(node ? graph.neighbors(node) : []);
+    renderer.refresh();
+  }
+
+  function nearestNode(x, y) {
+    var best = null, min = TOUCH_RADIUS;
+    graph.forEachNode(function (key, a) {
+      if (isNodeHidden(key)) return;
+      var p = renderer.graphToViewport({ x: a.x, y: a.y });
+      var d = Math.hypot(p.x - x, p.y - y);
+      if (d < min) { min = d; best = key; }
+    });
+    return best;
+  }
+
+  function closeDetail() {
+    // En celulares, al cerrar la ficha se vuelve a la vista completa.
+    if (COMPACT.matches && selectedNode) {
+      renderer.getCamera().animatedReset({ duration: 400 });
+      document.getElementById("search-input").value = "";
+    }
+    selectedNode = null;
+    hideDetailPanel();
+    updateFocus();
+  }
+
   function nodeReducer(node, data) {
     if (isNodeHidden(node)) return { hidden: true };
-    var dimmed = !!hoveredNode && hoveredNode !== node && !hoveredNeighbors.has(node);
+    var focus = focusNode();
+    var dimmed = !!focus && focus !== node && !focusNeighbors.has(node);
     return {
       color: dimmed ? "#ebe8e4" : data.color,
       dimmed: dimmed,
@@ -154,8 +227,9 @@
     var source = graph.source(edge);
     var target = graph.target(edge);
     if (isNodeHidden(source) || isNodeHidden(target)) return { hidden: true };
-    if (!hoveredNode) return {};
-    var focused = source === hoveredNode || target === hoveredNode;
+    var focus = focusNode();
+    if (!focus) return {};
+    var focused = source === focus || target === focus;
     return { hidden: !focused, focused: focused };
   }
 
@@ -253,6 +327,9 @@
 
   function selectSearchResult(nodeKey) {
     selectedNode = nodeKey;
+    if (COMPACT.matches) {
+      document.getElementById("search-input").value = graph.getNodeAttribute(nodeKey, "label");
+    }
     showDetailPanel(nodeKey);
     history.replaceState(null, "", "?node=" + encodeURIComponent(nodeKey));
 
@@ -263,7 +340,7 @@
     if (display) {
       camera.animate({ x: display.x, y: display.y, ratio: 0.3 }, { duration: 500 });
     }
-    renderer.refresh();
+    updateFocus();
   }
 
   function showDetailPanel(nodeKey) {
@@ -329,6 +406,7 @@
     });
 
     panel.classList.remove("hidden");
+    panel.scrollTop = 0;
   }
 
   function fichaLink(node, citing, text) {
@@ -393,9 +471,11 @@
       }
     });
 
-    document.getElementById("close-panel").addEventListener("click", function () {
-      selectedNode = null;
-      hideDetailPanel();
+    document.getElementById("close-panel").addEventListener("click", closeDetail);
+
+    var filters = document.getElementById("filters-toggle");
+    filters.addEventListener("click", function () {
+      filters.setAttribute("aria-expanded", String(filters.getAttribute("aria-expanded") !== "true"));
       renderer.refresh();
     });
 

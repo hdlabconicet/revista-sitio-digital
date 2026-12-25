@@ -30,7 +30,8 @@ window.RedSitio = (function () {
   }
 
   /**
-   * options: { container, nodeReducer, edgeReducer }
+   * options: { container, nodeReducer, edgeReducer, upright }
+   * upright() indica si el grafo está girado para una pantalla vertical.
    * Los reductores devuelven { hidden, color, dimmed } y { hidden, focused }.
    */
   function create(graph, options) {
@@ -41,7 +42,8 @@ window.RedSitio = (function () {
 
     // Los tamaños se piensan para una ventana amplia y se reducen en la portada.
     function scale() {
-      var fit = Math.min(container.clientWidth / 1200, container.clientHeight / 640);
+      var w = container.clientWidth, h = container.clientHeight;
+      var fit = options.upright() ? Math.min(h / 1200, w / 640) : Math.min(w / 1200, h / 640);
       return Math.max(0.5, Math.min(1.25, fit));
     }
 

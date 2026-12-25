@@ -30,10 +30,14 @@ layout: home
 
   <!-- Grafo destacado -->
   <div class="mb-2">
-    <iframe src="{{ site.baseurl }}/sigma-viz/" width="100%" height="460"
-            style="border:1px solid #d7d5d1; border-radius:6px;"
-            title="Red de citas de Revista SITIO"></iframe>
-    <p><a class="no-underline viz-cta" href="{{ site.baseurl }}/sigma-viz/" target="_blank">Acceso al grafo &rarr;</a></p>
+    <div class="red-portada">
+      <iframe src="{{ site.baseurl }}/sigma-viz/?portada" width="100%" height="460"
+              style="border:1px solid #d7d5d1; border-radius:6px;"
+              title="Red de citas de Revista SITIO"></iframe>
+      <!-- Solo en celulares: la red es una vista previa y se explora a pantalla completa. -->
+      <a class="red-portada-abrir" href="{{ site.baseurl }}/sigma-viz/"><span>Tocá para explorar la red</span></a>
+    </div>
+    <p class="red-portada-acceso"><a class="no-underline viz-cta" href="{{ site.baseurl }}/sigma-viz/" target="_blank">Acceso al grafo &rarr;</a></p>
   </div>
 
   <!-- Visualizaciones -->

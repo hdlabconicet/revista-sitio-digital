@@ -266,3 +266,89 @@ body {
 #sitio-nav a.active:hover { color: #fff; background: #b54545; }
 #sitio-nav a.home-link { color: #423f38; border-right-color: #d7d5d1; }
 #sitio-nav a.home-link:hover { color: #2b2826; background: #d7d5d1; }
+
+/* Celulares. El mismo corte está en COMPACT (js/app.js). */
+#filters-toggle { display: none; }
+
+@media (max-width: 640px), (pointer: coarse) and (max-height: 440px) {
+    body { height: 100dvh; }
+
+    .portada #sitio-nav,
+    .portada #top-bar,
+    .portada #bottom-bar { display: none; }
+    /* Lugar para el botón que la portada pone encima. */
+    .portada body { padding-bottom: 56px; }
+
+    #sitio-nav {
+        flex-shrink: 0;
+        padding: 6px 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        font-size: 14px;
+    }
+    #sitio-nav::-webkit-scrollbar { display: none; }
+    #sitio-nav a { flex-shrink: 0; padding: 8px 12px; white-space: nowrap; }
+    #sitio-nav a.home-link { margin-right: 4px; padding-right: 12px; }
+
+    #title-section { display: none; }
+    #top-bar { padding: 8px; }
+    #controls-top { flex: 1; flex-direction: column-reverse; align-items: stretch; gap: 8px; min-width: 0; }
+    .color-btn { flex: 1; padding: 9px 4px; font-size: 14px; }
+    /* Con menos de 16px, iOS amplía la página al tocar el campo. */
+    #search-input { width: 100%; padding: 9px 12px; font-size: 16px; }
+    #search-suggestions .suggestion { padding: 11px 12px; font-size: 15px; }
+
+    #main { display: flex; flex-direction: column; min-height: 0; }
+    #sigma-container { position: relative; flex: 1; min-height: 0; height: auto; }
+
+    /* La ficha ocupa la parte de abajo y el grafo queda a la vista. */
+    #detail-panel {
+        position: relative;
+        width: 100%;
+        height: 52%;
+        flex-shrink: 0;
+        border-left: 0;
+        border-top: 1px solid #d7d5d1;
+        box-shadow: 0 -4px 16px rgba(43, 40, 38, .08);
+        transition: none;
+    }
+    #detail-panel.hidden { display: none; }
+    #detail-panel h2 { margin-bottom: 8px; padding-right: 40px; }
+    #close-panel { position: sticky; float: right; top: -8px; margin: -8px -8px 0 0; width: 44px; height: 44px; font-size: 28px; z-index: 1; }
+    .detail-row { margin-bottom: 5px; font-size: 14px; }
+    #neighbor-list { font-size: 15px; }
+    #neighbor-list li { padding: 9px 0; border-bottom: 1px solid #ebe8e4; }
+
+    #bottom-bar { flex-wrap: wrap; gap: 0 12px; padding: 6px 8px; font-size: 14px; }
+    #filters-toggle {
+        display: block;
+        order: 2;
+        padding: 8px 16px;
+        border: 1px solid #b54545;
+        border-radius: 4px;
+        background: #fff;
+        color: #b54545;
+        font-size: 14px;
+    }
+    #filters-toggle[aria-expanded="true"] { background: #b54545; color: #fff; }
+    #stats { order: 1; margin: 0 auto 0 4px; }
+    #issue-filter, #degree-filter { display: none; order: 3; width: 100%; padding: 8px 4px 4px; }
+    #filters-toggle[aria-expanded="true"] ~ #issue-filter { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+    #filters-toggle[aria-expanded="true"] ~ #degree-filter { display: flex; align-items: center; }
+    #issue-filter .filter-label { width: 100%; }
+    #issue-filter label { margin: 0; padding: 6px 0; white-space: nowrap; }
+    #issue-filter input[type="checkbox"] { width: 18px; height: 18px; vertical-align: -4px; }
+    #degree-slider { flex: 1; min-width: 0; height: 28px; }
+}
+
+/* Celular apaisado: controles en una fila y ficha al costado. */
+@media (pointer: coarse) and (max-height: 440px) and (min-width: 480px) {
+    #sitio-nav { padding: 2px 8px; }
+    #top-bar { padding: 4px 8px; }
+    #bottom-bar { padding: 3px 8px; }
+    #controls-top { flex-direction: row; }
+    #color-toggle, #search-container { flex: 1; }
+    #main { flex-direction: row; }
+    #sigma-container { width: auto; min-width: 0; height: 100%; }
+    #detail-panel { width: 44%; height: 100%; border-top: 0; border-left: 1px solid #d7d5d1; }
+}
