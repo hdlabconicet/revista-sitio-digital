@@ -1,7 +1,7 @@
 /**
  * Revista SITIO — Sigma.js Citation Network Explorer
  *
- * Loads pre-built sigma_graph.json and renders with Sigma.js v2.
+ * Loads pre-built sigma_graph.json; red.js draws it on top of Sigma.js v2.
  * Features: color toggle, issue filter, search, detail panel, hover highlight.
  */
 
@@ -13,6 +13,42 @@
     return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
+  var ISSUES = {
+    "issue_1": "1 (1981)", "issue_2": "2 (1982)", "issue_3": "3 (1983)",
+    "issue_4-5": "4-5 (1985)", "issue_6": "6 (1987)",
+  };
+
+  var ROLES = {
+    contributor: "Colaborador/a de SITIO",
+    reprinted: "Autor/a traducido/a o reproducido/a en SITIO",
+    cited: "Figura citada",
+  };
+
+  // El período se asigna según el año de nacimiento.
+  var PERIODS = {
+    "Antiquity (Archaic)": "Antigüedad arcaica",
+    "Classical Antiquity": "Antigüedad clásica",
+    "Hellenistic/Roman": "Época helenística y romana",
+    "Medieval": "Edad Media",
+    "Renaissance": "Renacimiento",
+    "Early Modern": "Edad Moderna",
+    "Revolutionary Era": "Era de las revoluciones (1789-1848)",
+    "Long 19th Century": "Segunda mitad del siglo XIX (1848-1914)",
+    "World Wars Era": "Guerras mundiales (1914-1945)",
+    "Contemporary": "Contemporáneo (desde 1945)",
+  };
+
+  var COUNTRIES = {
+    "France": "Francia", "Germany": "Alemania", "Italy": "Italia",
+    "United Kingdom": "Reino Unido", "United States": "Estados Unidos",
+    "Spain": "España", "Greece": "Grecia", "Ireland": "Irlanda",
+    "Switzerland": "Suiza", "Poland": "Polonia", "Netherlands": "Países Bajos",
+    "Russia": "Rusia", "Denmark": "Dinamarca", "Belgium": "Bélgica",
+    "Mexico": "México", "Hungary": "Hungría", "Peru": "Perú", "Brazil": "Brasil",
+    "Czech Republic": "República Checa", "Japan": "Japón", "Romania": "Rumania",
+    "Sweden": "Suecia", "Norway": "Noruega", "Unknown": "Desconocido",
+  };
+
   var renderer = null;
   var graph = null;
   var graphData = null;
@@ -23,9 +59,18 @@
   var activeIssues = new Set();
   var minDegree = 1;
   var nodeLabels = [];
+  // Pasajes de la edición: { fichas: {id: n}, pasajes: {citado: {quien cita: n}} }
+  var passages = { fichas: {}, pasajes: {} };
+
+  // Sin este archivo la red funciona igual, solo que sin enlaces a los textos.
+  var passagesReady = fetch("data/pasajes.json")
+    .then(function (res) { return res.json(); })
+    .then(function (data) { passages = data; })
+    .catch(function () {});
 
   fetch("data/sigma_graph.json")
     .then(function (res) { return res.json(); })
+    .then(function (data) { return passagesReady.then(function () { return data; }); })
     .then(function (data) {
       graphData = data;
       initGraph(data);
@@ -56,18 +101,10 @@
       }
     });
 
-    renderer = new Sigma(graph, document.getElementById("sigma-container"), {
-      minCameraRatio: 0.1,
-      maxCameraRatio: 10,
-      renderLabels: true,
-      labelRenderedSizeThreshold: 8,
-      labelFont: "sans-serif",
-      labelSize: 12,
-      labelColor: { color: "#ccc" },
-      defaultEdgeColor: "#334455",
-      defaultEdgeType: "arrow",
-      edgeReducer: edgeReducer,
+    renderer = RedSitio.create(graph, {
+      container: document.getElementById("sigma-container"),
       nodeReducer: nodeReducer,
+      edgeReducer: edgeReducer,
     });
 
     renderer.on("enterNode", function (e) {
@@ -104,46 +141,22 @@
   }
 
   function nodeReducer(node, data) {
-    var res = Object.assign({}, data);
-
-    if (isNodeHidden(node)) {
-      res.hidden = true;
-      return res;
-    }
-
-    if (hoveredNode && hoveredNode !== node && hoveredNeighbors && !hoveredNeighbors.has(node)) {
-      res.color = "#222233";
-      res.label = "";
-    }
-
-    if (selectedNode === node) {
-      res.highlighted = true;
-      res.zIndex = 1;
-    }
-
-    return res;
+    if (isNodeHidden(node)) return { hidden: true };
+    var dimmed = !!hoveredNode && hoveredNode !== node && !hoveredNeighbors.has(node);
+    return {
+      color: dimmed ? "#ebe8e4" : data.color,
+      dimmed: dimmed,
+      highlighted: selectedNode === node,
+    };
   }
 
-  function edgeReducer(edge, data) {
-    var res = Object.assign({}, data);
+  function edgeReducer(edge) {
     var source = graph.source(edge);
     var target = graph.target(edge);
-
-    if (isNodeHidden(source) || isNodeHidden(target)) {
-      res.hidden = true;
-      return res;
-    }
-
-    if (hoveredNode) {
-      if (source !== hoveredNode && target !== hoveredNode) {
-        res.hidden = true;
-      } else {
-        res.color = "#5577aa";
-        res.size = 2;
-      }
-    }
-
-    return res;
+    if (isNodeHidden(source) || isNodeHidden(target)) return { hidden: true };
+    if (!hoveredNode) return {};
+    var focused = source === hoveredNode || target === hoveredNode;
+    return { hidden: !focused, focused: focused };
   }
 
   function isNodeHidden(node) {
@@ -157,7 +170,7 @@
       if (!visible) return true;
     }
     var totalDeg = (attrs.in_degree || 0) + (attrs.out_degree || 0);
-    if (attrs.node_type !== "author" && totalDeg < minDegree) return true;
+    if (attrs.role !== "contributor" && totalDeg < minDegree) return true;
     return false;
   }
 
@@ -227,6 +240,8 @@
 
   function applyDeepLink() {
     var nodeKey = new URLSearchParams(window.location.search).get("node");
+    // Las figuras unificadas conservan sus enlaces anteriores.
+    nodeKey = (graphData.metadata.aliases || {})[nodeKey] || nodeKey;
     if (!nodeKey || !graph.hasNode(nodeKey)) return;
     // Wait one frame so the renderer has computed node display data.
     requestAnimationFrame(function () {
@@ -257,36 +272,41 @@
 
     document.getElementById("detail-name").textContent = attrs.label || nodeKey;
 
-    var dates = "";
-    if (attrs.birth_year) dates = "Nacido: " + attrs.birth_year;
+    var year = attrs.birth_year;
     document.getElementById("detail-dates").innerHTML =
-      dates ? "<strong>Fechas:</strong> " + dates : "";
+      year ? "<strong>Nacimiento:</strong> " + (year < 0 ? -year + " a. C." : year) : "";
 
     document.getElementById("detail-country").innerHTML =
-      "<strong>País:</strong> " + esc(attrs.country || "Desconocido");
+      "<strong>País:</strong> " + esc(COUNTRIES[attrs.country] || attrs.country || "Desconocido");
 
     document.getElementById("detail-period").innerHTML =
-      "<strong>Período:</strong> " + esc(attrs.period || "Desconocido");
+      "<strong>Período:</strong> " + esc(PERIODS[attrs.period] || "Desconocido");
 
     document.getElementById("detail-community").innerHTML =
       "<strong>Comunidad:</strong> " + (attrs.community !== undefined ? attrs.community : "—");
 
     document.getElementById("detail-type").innerHTML =
-      "<strong>Rol:</strong> " + (attrs.node_type === "author" ? "Colaborador/a de SITIO" : "Figura citada");
+      "<strong>Rol:</strong> " + (ROLES[attrs.role] || ROLES.cited);
 
     document.getElementById("detail-degree").innerHTML =
       "<strong>Citado por:</strong> " + (attrs.in_degree || 0) +
       " &nbsp; <strong>Cita:</strong> " + (attrs.out_degree || 0);
 
-    var issueText = (attrs.issues || []).join(", ") || "—";
+    var issueText = (attrs.issues || []).map(function (i) { return ISSUES[i] || i; }).join(", ") || "—";
     document.getElementById("detail-issues").innerHTML =
-      "<strong>Presente en:</strong> " + issueText;
+      "<strong>Números:</strong> " + issueText;
 
     var wdEl = document.getElementById("detail-wikidata");
     if (attrs.wikidata) {
       wdEl.innerHTML = '<a href="' + attrs.wikidata + '" target="_blank" rel="noopener">Wikidata &rarr;</a>';
     } else {
       wdEl.innerHTML = "";
+    }
+
+    var ficha = document.getElementById("detail-ficha");
+    ficha.innerHTML = "";
+    if (passages.fichas[nodeKey] !== undefined) {
+      ficha.appendChild(fichaLink(nodeKey, "", "Ver ficha y pasajes →"));
     }
 
     var neighbors = graph.neighbors(nodeKey);
@@ -303,10 +323,27 @@
       li.addEventListener("click", function () {
         selectSearchResult(nkey);
       });
+      var link = passagesLink(nodeKey, nkey) || passagesLink(nkey, nodeKey);
+      if (link) li.appendChild(link);
       list.appendChild(li);
     });
 
     panel.classList.remove("hidden");
+  }
+
+  function fichaLink(node, citing, text) {
+    var a = document.createElement("a");
+    a.href = "../figura/" + encodeURIComponent(node) + "/" + (citing ? "#de-" + encodeURIComponent(citing) : "");
+    a.target = "_top";
+    a.textContent = text;
+    a.addEventListener("click", function (e) { e.stopPropagation(); });
+    return a;
+  }
+
+  /** Enlace a los pasajes donde una figura es citada por otra. */
+  function passagesLink(cited, citing) {
+    var n = (passages.pasajes[cited] || {})[citing];
+    return n ? fichaLink(cited, citing, n + (n === 1 ? " pasaje" : " pasajes")) : null;
   }
 
   function hideDetailPanel() {

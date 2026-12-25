@@ -25,3 +25,5 @@ collections:
       output: true
     indices:
       output: true
+    fichas:
+      output: true

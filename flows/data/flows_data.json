@@ -3,12 +3,12 @@
     {
       "key": "ramon_alcalde",
       "name": "Ramón Alcalde",
-      "total": 693,
+      "total": 691,
       "flows": {
         "Western Europe": 362,
         "Latin America": 210,
         "North America": 12,
-        "Other/Unknown": 84,
+        "Other/Unknown": 82,
         "Eastern Europe": 15,
         "Scandinavia": 3,
         "Southern Europe / Classical": 7
@@ -17,12 +17,12 @@
     {
       "key": "eduardo_gruner",
       "name": "Eduardo Grüner",
-      "total": 661,
+      "total": 662,
       "flows": {
         "Western Europe": 348,
         "Eastern Europe": 19,
         "North America": 24,
-        "Latin America": 189,
+        "Latin America": 190,
         "Southern Europe / Classical": 11,
         "Scandinavia": 5,
         "Other/Unknown": 65
@@ -31,27 +31,27 @@
     {
       "key": "luis_gusman",
       "name": "Luis Gusmán",
-      "total": 419,
+      "total": 422,
       "flows": {
         "Western Europe": 137,
+        "Eastern Europe": 12,
+        "Latin America": 204,
         "Other/Unknown": 59,
         "North America": 5,
-        "Latin America": 203,
-        "Eastern Europe": 10,
         "Southern Europe / Classical": 5
       }
     },
     {
       "key": "jorge_jinkis",
       "name": "Jorge Jinkis",
-      "total": 274,
+      "total": 310,
       "flows": {
-        "Western Europe": 41,
-        "Latin America": 190,
-        "North America": 2,
+        "Western Europe": 62,
+        "Latin America": 200,
+        "Southern Europe / Classical": 8,
+        "North America": 3,
         "Other/Unknown": 35,
-        "Eastern Europe": 2,
-        "Southern Europe / Classical": 4
+        "Eastern Europe": 2
       }
     },
     {
@@ -82,37 +82,14 @@
     {
       "key": "hugo_savino",
       "name": "Hugo Savino",
-      "total": 78,
+      "total": 87,
       "flows": {
-        "Western Europe": 19,
-        "North America": 7,
+        "Western Europe": 26,
+        "North America": 9,
         "Other/Unknown": 20,
         "Latin America": 29,
         "Eastern Europe": 1,
         "Southern Europe / Classical": 2
-      }
-    },
-    {
-      "key": "leon_bloy",
-      "name": "Léon Bloy",
-      "total": 76,
-      "flows": {
-        "Other/Unknown": 62,
-        "Western Europe": 13,
-        "Southern Europe / Classical": 1
-      }
-    },
-    {
-      "key": "leo_strauss",
-      "name": "Leo Strauss",
-      "total": 65,
-      "flows": {
-        "Latin America": 2,
-        "Western Europe": 38,
-        "Southern Europe / Classical": 19,
-        "North America": 2,
-        "Other/Unknown": 3,
-        "Middle East": 1
       }
     },
     {
@@ -172,41 +149,8 @@
       }
     },
     {
-      "key": "jose_salas_subirat",
-      "name": "José Salas Subirat",
-      "total": 50,
-      "flows": {
-        "Western Europe": 33,
-        "Latin America": 6,
-        "Other/Unknown": 3,
-        "North America": 2,
-        "Eastern Europe": 2,
-        "Southern Europe / Classical": 4
-      }
-    },
-    {
-      "key": "antoine_berman",
-      "name": "Antoine Berman",
-      "total": 46,
-      "flows": {
-        "Western Europe": 40,
-        "Other/Unknown": 4,
-        "North America": 2
-      }
-    },
-    {
-      "key": "martin_heidegger",
-      "name": "Martin Heidegger",
-      "total": 46,
-      "flows": {
-        "Western Europe": 41,
-        "Southern Europe / Classical": 3,
-        "Other/Unknown": 2
-      }
-    },
-    {
       "key": "raul_zoppi",
-      "name": "Raul Zoppi",
+      "name": "Raúl Zoppi",
       "total": 44,
       "flows": {
         "Latin America": 44
@@ -223,25 +167,6 @@
         "Latin America": 12,
         "Eastern Europe": 1,
         "Southern Europe / Classical": 2
-      }
-    },
-    {
-      "key": "leonora_carrington",
-      "name": "Leonora Carrington",
-      "total": 41,
-      "flows": {
-        "Latin America": 3,
-        "Western Europe": 38
-      }
-    },
-    {
-      "key": "pascal_bonitzer",
-      "name": "Pascal Bonitzer",
-      "total": 37,
-      "flows": {
-        "Western Europe": 33,
-        "North America": 2,
-        "Other/Unknown": 2
       }
     },
     {
@@ -272,15 +197,14 @@
     }
   ],
   "region_totals": {
-    "Western Europe": 1353,
-    "Latin America": 1210,
-    "Other/Unknown": 477,
-    "North America": 78,
-    "Southern Europe / Classical": 66,
+    "Latin America": 1211,
+    "Western Europe": 1145,
+    "Other/Unknown": 399,
+    "North America": 73,
     "Eastern Europe": 60,
+    "Southern Europe / Classical": 43,
     "Scandinavia": 9,
-    "Asia": 2,
-    "Middle East": 1
+    "Asia": 2
   },
   "region_colors": {
     "Western Europe": "#3498db",
@@ -294,7 +218,7 @@
     "Other/Unknown": "#95a5a6"
   },
   "metadata": {
-    "total_contributors": 23,
-    "generated": "2026-04-12T17:38:11.072605"
+    "total_contributors": 16,
+    "generated": "2026-12-24T21:53:45.158478"
   }
 }

@@ -2,8 +2,8 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #1a1a2e;
-    color: #eee;
+    background: #ffffff;
+    color: #2b2826;
     height: 100vh;
     display: flex;
     flex-direction: column;
@@ -15,8 +15,8 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 8px 16px;
-    background: #16213e;
-    border-bottom: 1px solid #0f3460;
+    background: #faf9f8;
+    border-bottom: 1px solid #d7d5d1;
     z-index: 10;
     flex-shrink: 0;
 }
@@ -29,7 +29,7 @@ body {
 
 #title-section .subtitle {
     font-size: 12px;
-    color: #8899aa;
+    color: #6b655f;
     margin-left: 8px;
 }
 
@@ -46,17 +46,18 @@ body {
 
 .color-btn {
     padding: 6px 14px;
-    border: 1px solid #0f3460;
+    border: 1px solid #d7d5d1;
     background: transparent;
-    color: #8899aa;
+    color: #6b655f;
     font-size: 13px;
     cursor: pointer;
     border-radius: 4px;
     transition: all 0.2s;
 }
 
-.color-btn:hover { color: #eee; border-color: #3498db; }
-.color-btn.active { background: #0f3460; color: #eee; border-color: #3498db; }
+.color-btn:hover { color: #2b2826; border-color: #b54545; }
+.color-btn.active,
+.color-btn.active:hover { background: #b54545; color: #fff; border-color: #b54545; }
 
 #search-container {
     position: relative;
@@ -65,16 +66,16 @@ body {
 #search-input {
     padding: 6px 12px;
     width: 220px;
-    border: 1px solid #0f3460;
-    background: #1a1a2e;
-    color: #eee;
+    border: 1px solid #d7d5d1;
+    background: #ffffff;
+    color: #2b2826;
     font-size: 13px;
     border-radius: 4px;
     outline: none;
 }
 
-#search-input:focus { border-color: #3498db; }
-#search-input::placeholder { color: #556677; }
+#search-input:focus { border-color: #b54545; }
+#search-input::placeholder { color: #8a837c; }
 
 #search-suggestions {
     position: absolute;
@@ -83,8 +84,8 @@ body {
     width: 100%;
     max-height: 200px;
     overflow-y: auto;
-    background: #16213e;
-    border: 1px solid #0f3460;
+    background: #faf9f8;
+    border: 1px solid #d7d5d1;
     border-top: none;
     border-radius: 0 0 4px 4px;
     display: none;
@@ -97,7 +98,7 @@ body {
     font-size: 13px;
 }
 
-#search-suggestions .suggestion:hover { background: #0f3460; }
+#search-suggestions .suggestion:hover { background: #d7d5d1; }
 
 #main {
     flex: 1;
@@ -106,6 +107,7 @@ body {
 }
 
 #sigma-container {
+    background: #fff;
     width: 100%;
     height: 100%;
 }
@@ -116,8 +118,9 @@ body {
     right: 0;
     width: 300px;
     height: 100%;
-    background: #16213e;
-    border-left: 1px solid #0f3460;
+    background: #faf9f8;
+    border-left: 1px solid #d7d5d1;
+    box-shadow: -4px 0 16px rgba(43, 40, 38, .08);
     padding: 16px;
     overflow-y: auto;
     z-index: 5;
@@ -125,6 +128,7 @@ body {
 }
 
 #detail-panel.hidden {
+    box-shadow: none;
     transform: translateX(100%);
 }
 
@@ -134,12 +138,12 @@ body {
     right: 12px;
     background: none;
     border: none;
-    color: #8899aa;
+    color: #6b655f;
     font-size: 24px;
     cursor: pointer;
 }
 
-#close-panel:hover { color: #eee; }
+#close-panel:hover { color: #2b2826; }
 
 #detail-panel h2 {
     font-size: 18px;
@@ -150,11 +154,11 @@ body {
 .detail-row {
     margin-bottom: 8px;
     font-size: 13px;
-    color: #aabbcc;
+    color: #423f38;
 }
 
 .detail-row strong {
-    color: #eee;
+    color: #2b2826;
 }
 
 #detail-neighbors { margin-top: 16px; }
@@ -162,7 +166,7 @@ body {
 #detail-neighbors h3 {
     font-size: 14px;
     margin-bottom: 8px;
-    color: #8899aa;
+    color: #6b655f;
 }
 
 #neighbor-list {
@@ -173,16 +177,32 @@ body {
 #neighbor-list li {
     padding: 3px 0;
     cursor: pointer;
-    color: #8899aa;
+    color: #6b655f;
 }
 
-#neighbor-list li:hover { color: #3498db; }
+#neighbor-list li:hover { color: #b54545; }
 
+#neighbor-list li {
+    display: flex;
+    gap: 8px;
+}
+
+#neighbor-list li a {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+#detail-ficha { font-weight: 600; }
+
+#detail-ficha a,
+#neighbor-list li a,
 #detail-wikidata a {
-    color: #3498db;
+    color: #b54545;
     text-decoration: none;
 }
 
+#detail-ficha a:hover,
+#neighbor-list li a:hover,
 #detail-wikidata a:hover { text-decoration: underline; }
 
 #bottom-bar {
@@ -190,15 +210,15 @@ body {
     align-items: center;
     gap: 24px;
     padding: 8px 16px;
-    background: #16213e;
-    border-top: 1px solid #0f3460;
+    background: #faf9f8;
+    border-top: 1px solid #d7d5d1;
     font-size: 13px;
     flex-shrink: 0;
     z-index: 10;
 }
 
 .filter-label {
-    color: #8899aa;
+    color: #6b655f;
     margin-right: 6px;
 }
 
@@ -209,13 +229,13 @@ body {
 
 #issue-filter input[type="checkbox"] {
     margin-right: 3px;
-    accent-color: #3498db;
+    accent-color: #b54545;
 }
 
 #degree-slider {
     width: 120px;
     margin: 0 6px;
-    accent-color: #3498db;
+    accent-color: #b54545;
 }
 
 #degree-value {
@@ -226,5 +246,23 @@ body {
 
 #stats {
     margin-left: auto;
-    color: #8899aa;
+    color: #6b655f;
 }
+
+/* Capa de dibujo de js/red.js, por debajo de las de Sigma */
+.red-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* La barra compartida (../shared/nav.css) en los colores del sitio */
+#sitio-nav { background: #f3f1ee; border-bottom-color: #d7d5d1; }
+#sitio-nav a { color: #6b655f; }
+#sitio-nav a:hover { color: #2b2826; background: #d7d5d1; }
+#sitio-nav a.active,
+#sitio-nav a.active:hover { color: #fff; background: #b54545; }
+#sitio-nav a.home-link { color: #423f38; border-right-color: #d7d5d1; }
+#sitio-nav a.home-link:hover { color: #2b2826; background: #d7d5d1; }

@@ -1,4 +1,4 @@
-"""Export enriched network to Sigma.js JSON format with ForceAtlas2 layout.
+"""Export enriched network to Sigma.js JSON format with the "núcleo" layout.
 
 Reads the GEXF from the integrated analysis, adds community assignments
 and issue presence data, computes layout, and writes sigma_graph.json.
@@ -9,15 +9,17 @@ Usage:
 
 import json
 import networkx as nx
-from pathlib import Path
 from datetime import datetime
-from fa2 import ForceAtlas2
 
 from .config import (
-    ISSUE_FILES, OUTPUT_DIR, COMMUNITY_COLORS,
-    REGION_COLORS, PERIOD_COLORS,
+    ISSUE_FILES, OUTPUT_DIR, HISTORICAL_PERIODS, NETWORK_COLORS,
+    NETWORK_COMMUNITY_ORDER, NETWORK_PERIOD_RAMP, NETWORK_REGIONS, NETWORK_UNKNOWN,
 )
-from .tei_parser import get_root, extract_citations
+from .curation import ALIASES, EDITORS, person_role
+from .nucleo_layout import compute_nucleo, node_size
+from .tei_parser import (
+    byline_person_ids, extract_citations, get_root, load_person_data,
+)
 
 
 def load_enriched_graph():
@@ -43,59 +45,37 @@ def load_community_assignments():
 
 
 def compute_issue_presence():
-    """Determine which issues each person appears in."""
+    """Determine which issues each person appears in, and who signs texts."""
     node_issues = {}
+    signers = set()
     for issue_id, filename in ISSUE_FILES.items():
         root = get_root(filename)
         data = extract_citations(root, issue_id)
+        signers |= byline_person_ids(root)
         all_ids = data['cited_person_ids'] | data['author_ids']
         for pid in all_ids:
             if pid not in node_issues:
                 node_issues[pid] = []
             node_issues[pid].append(issue_id)
-    return node_issues
+    return node_issues, signers
 
 
-def compute_layout(G):
-    """Compute ForceAtlas2 layout positions."""
-    print("  Computing ForceAtlas2 layout (this may take a moment)...")
-    forceatlas2 = ForceAtlas2(
-        outboundAttractionDistribution=True,
-        edgeWeightInfluence=1.0,
-        jitterTolerance=1.0,
-        barnesHutOptimize=True,
-        barnesHutTheta=1.2,
-        scalingRatio=2.0,
-        strongGravityMode=False,
-        gravity=1.0,
-        verbose=False,
-    )
-    G_undirected = G.to_undirected()
-    positions = forceatlas2.forceatlas2_networkx_layout(G_undirected, pos=None, iterations=1000)
-    print(f"  Layout computed for {len(positions)} nodes")
-    return positions
+def blend(a, b, t):
+    """Mix two #rrggbb colours."""
+    pairs = ((int(a[i:i + 2], 16), int(b[i:i + 2], 16)) for i in (1, 3, 5))
+    return '#' + ''.join(f'{round(x + (y - x) * t):02x}' for x, y in pairs)
 
 
-def compute_node_sizes(G):
-    """Compute node sizes based on degree, scaled to 3-20 range."""
-    degrees = dict(G.degree())
-    if not degrees:
-        return {}
-    max_deg = max(degrees.values())
-    min_size, max_size = 3, 20
-    sizes = {}
-    for node, deg in degrees.items():
-        node_type = G.nodes[node].get('node_type', 'cited')
-        base = min_size + (deg / max(max_deg, 1)) * (max_size - min_size)
-        if node_type == 'author':
-            base = max(base, 5)
-        sizes[node] = round(base, 1)
-    return sizes
-
-
-def get_color(color_map, key, default='#95a5a6'):
-    """Look up color from a color map, with fallback."""
-    return color_map.get(key, default)
+def build_palettes():
+    """Colours for each community, region and historical period."""
+    community = dict(zip(NETWORK_COMMUNITY_ORDER, NETWORK_COLORS))
+    region = dict(zip(NETWORK_REGIONS, NETWORK_COLORS))
+    start, middle, end = NETWORK_PERIOD_RAMP
+    period = {}
+    for i, (_, _, name) in enumerate(HISTORICAL_PERIODS):
+        t = i / (len(HISTORICAL_PERIODS) - 1) * 2
+        period[name] = blend(start, middle, t) if t <= 1 else blend(middle, end, t - 1)
+    return community, region, period
 
 
 def export_sigma_json(output_path):
@@ -104,14 +84,25 @@ def export_sigma_json(output_path):
 
     G = load_enriched_graph()
     communities = load_community_assignments()
-    issue_presence = compute_issue_presence()
-    positions = compute_layout(G)
-    sizes = compute_node_sizes(G)
+    issue_presence, signers = compute_issue_presence()
+    persons = load_person_data()
+    roles = {n: person_role(n, signers) for n in G}
+    sizes = {
+        n: node_size(G.in_degree(n), G.out_degree(n), roles[n] == 'contributor')
+        for n in G
+    }
+    print("  Computing layout...")
+    positions = compute_nucleo(
+        list(G), list(G.edges()), sizes,
+        {n: communities.get(n, 0) for n in G},
+        EDITORS, [n for n in G if G.out_degree(n)],
+    )
+    community_colors, region_colors, period_colors = build_palettes()
 
     nodes = []
     for node_id in G.nodes():
         data = G.nodes[node_id]
-        pos = positions.get(node_id, (0, 0))
+        pos = positions[node_id]
         comm = communities.get(node_id, 0)
         issues = issue_presence.get(node_id, [])
 
@@ -129,22 +120,22 @@ def export_sigma_json(output_path):
             'key': node_id,
             'attributes': {
                 'label': data.get('label', node_id),
-                'x': round(pos[0], 2),
-                'y': round(pos[1], 2),
-                'size': sizes.get(node_id, 3),
-                'node_type': data.get('node_type', 'cited'),
+                'x': pos[0],
+                'y': pos[1],
+                'size': sizes[node_id],
+                'role': roles[node_id],
                 'country': data.get('country', 'Unknown'),
                 'region': region,
                 'period': period,
                 'birth_year': birth_year,
-                'wikidata': data.get('wikidata', '') if data.get('wikidata') else '',
+                'wikidata': persons.get(node_id, {}).get('wikidata') or '',
                 'community': comm,
                 'issues': issues,
                 'in_degree': G.in_degree(node_id),
                 'out_degree': G.out_degree(node_id),
-                'color_community': COMMUNITY_COLORS[comm % len(COMMUNITY_COLORS)],
-                'color_region': get_color(REGION_COLORS, region),
-                'color_period': get_color(PERIOD_COLORS, period),
+                'color_community': community_colors.get(comm, NETWORK_UNKNOWN),
+                'color_region': region_colors.get(region, NETWORK_UNKNOWN),
+                'color_period': period_colors.get(period, NETWORK_UNKNOWN),
             }
         })
 
@@ -166,6 +157,10 @@ def export_sigma_json(output_path):
             'total_nodes': len(nodes),
             'total_edges': len(edges),
             'num_communities': max(communities.values()) + 1 if communities else 0,
+            'contributors': sum(r == 'contributor' for r in roles.values()),
+            'reprinted': sum(r == 'reprinted' for r in roles.values()),
+            'signers': len(signers),
+            'aliases': ALIASES,
             'issues': list(ISSUE_FILES.keys()),
             'generated': datetime.now().isoformat(),
         }
@@ -173,7 +168,7 @@ def export_sigma_json(output_path):
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, 'w', encoding='utf-8') as f:
-        json.dump(sigma_data, f, ensure_ascii=False)
+        json.dump(sigma_data, f, ensure_ascii=False, separators=(',', ':'))
 
     size_kb = output_path.stat().st_size / 1024
     print(f"  Exported: {output_path} ({size_kb:.0f} KB)")

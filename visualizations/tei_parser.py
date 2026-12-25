@@ -13,6 +13,7 @@ from .config import (
     NS, TEI_DIR, COUNTRY_MAPPINGS, REGION_MAPPINGS,
     HISTORICAL_PERIODS, SKIP_DIV_TYPES, INCLUDE_WITHOUT_BYLINE,
 )
+from .curation import ALIASES, DATES, NAMES
 
 
 def get_root(filename):
@@ -29,6 +30,17 @@ def clean_id(ref_string):
     if not ref_string:
         return None
     return ref_string.replace('#', '').strip()
+
+
+def person_ids(refs):
+    """Person IDs in a list of @ref values: one per pointer, duplicates merged."""
+    ids = []
+    for ref in refs:
+        for token in (ref or '').split():
+            pid = clean_id(token)
+            if pid:
+                ids.append(ALIASES.get(pid, pid))
+    return ids
 
 
 def extract_year(date_str):
@@ -113,10 +125,12 @@ def load_person_data(filename=None):
             full_name = "".join(
                 str(t) for t in person.xpath('.//tei:persName//text()', namespaces=NS)
             ).strip()
+        full_name = NAMES.get(pid, full_name)
 
         birth_place_raw = person.xpath('.//tei:birth/tei:placeName/text()', namespaces=NS)
         birth_date = person.xpath('.//tei:birth/tei:date/@when', namespaces=NS)
         birth_year = extract_year(birth_date[0]) if birth_date else None
+        birth_year = DATES.get(pid, {}).get('birth', birth_year)
         birth_place = str(birth_place_raw[0]) if birth_place_raw else None
         country = normalize_country(birth_place)
         region = get_region(country)
@@ -124,6 +138,7 @@ def load_person_data(filename=None):
 
         death_date = person.xpath('.//tei:death/tei:date/@when', namespaces=NS)
         death_year = extract_year(death_date[0]) if death_date else None
+        death_year = DATES.get(pid, {}).get('death', death_year)
 
         wikidata = person.xpath('.//tei:idno[@subtype="wikidata"]/text()', namespaces=NS)
 
@@ -238,6 +253,35 @@ def _get_relevant_divs(root):
     return relevant
 
 
+def byline_person_ids(root):
+    """Everyone who signs a text in the issue, whatever the type of <div>."""
+    return set(person_ids(
+        root.xpath('//tei:body//tei:byline//tei:persName/@ref'
+                   ' | //tei:body//tei:byline//tei:docAuthor/@ref', namespaces=NS)
+    ))
+
+
+def _div_signers(div):
+    """People who sign a <div> in its own byline."""
+    refs = div.xpath('./tei:byline/tei:persName/@ref', namespaces=NS)
+    if not refs:
+        refs = div.xpath('./tei:byline/tei:docAuthor/@ref', namespaces=NS)
+    return person_ids(refs)
+
+
+def _signers_of(element, div):
+    """Who writes the passage: the signers of the closest signed <div>.
+
+    An introductory note by Jinkis inside a text by Strauss is Jinkis citing,
+    not Strauss. Returns (signers, the div they sign).
+    """
+    for ancestor in element.iterancestors(f"{{{NS['tei']}}}div"):
+        signers = _div_signers(ancestor)
+        if signers or ancestor is div:
+            return signers, ancestor
+    return [], div
+
+
 def extract_citations(root, issue_id):
     """Extract all entity references from an issue file.
 
@@ -257,17 +301,14 @@ def extract_citations(root, issue_id):
     author_ids = set()
 
     relevant_divs = _get_relevant_divs(root)
+    relevant_set = set(relevant_divs)
 
     for div in relevant_divs:
         div_id = div.get('{http://www.w3.org/XML/1998/namespace}id', 'unknown')
         div_type = div.get('type', '')
         div_subtype = div.get('subtype', '')
 
-        author_ref_list = div.xpath('./tei:byline/tei:persName/@ref', namespaces=NS)
-        if not author_ref_list:
-            author_ref_list = div.xpath('./tei:byline/tei:docAuthor/@ref', namespaces=NS)
-
-        sources = [clean_id(ref) for ref in author_ref_list if clean_id(ref)]
+        sources = _div_signers(div)
         author_ids.update(sources)
 
         divs_data.append({
@@ -281,14 +322,19 @@ def extract_citations(root, issue_id):
         # Get cited persons — exclude refs inside <note> (editorial annotations)
         citation_nodes = div.xpath(
             './/*[not(ancestor::tei:note)]'
-            '[self::tei:persName or self::tei:author or self::tei:name]/@ref',
+            '[self::tei:persName or self::tei:author or self::tei:name][@ref]',
             namespaces=NS
         )
-        for ref in citation_nodes:
-            tid = clean_id(ref)
-            if tid and tid not in sources:
+        for node in citation_nodes:
+            signers, signed_div = _signers_of(node, div)
+            if signed_div is not div and signed_div in relevant_set:
+                continue  # counted when that <div> is processed
+            author_ids.update(signers)
+            for tid in person_ids([node.get('ref')]):
+                if tid in signers:
+                    continue
                 cited_person_ids.add(tid)
-                for source in sources:
+                for source in signers:
                     person_refs.append({
                         'source_author': source,
                         'target_person': tid,
@@ -299,13 +345,16 @@ def extract_citations(root, issue_id):
 
         # Get cited works — exclude refs inside <note>
         title_ref_nodes = div.xpath(
-            './/tei:title[@ref][not(ancestor::tei:note)]/@ref', namespaces=NS
+            './/tei:title[@ref][not(ancestor::tei:note)]', namespaces=NS
         )
-        for ref in title_ref_nodes:
-            bid = clean_id(ref)
+        for node in title_ref_nodes:
+            signers, signed_div = _signers_of(node, div)
+            if signed_div is not div and signed_div in relevant_set:
+                continue
+            bid = clean_id(node.get('ref'))
             if bid:
                 cited_bibl_ids.add(bid)
-                for source in sources:
+                for source in signers:
                     title_refs.append({
                         'source_author': source,
                         'target_bibl': bid,

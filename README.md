@@ -49,14 +49,16 @@ Luego abrir `http://localhost:9000` en el navegador y navegar entre las visualiz
 ### Regenerar las visualizaciones desde el XML
 
 ```bash
-pip install lxml networkx pyvis pandas matplotlib fa2
+pip install lxml networkx numpy scipy pyvis pandas matplotlib seaborn
 python -m visualizations.run_all
 ```
 
 ### Regenerar la edición de lectura desde el XML
 
-Las páginas de lectura (`_txtxpagina/`) y el índice (`_pages/02-edicion-digital.html`)
-se generan a partir de los archivos TEI con:
+Las páginas de lectura (`_txtxpagina/`), los índices de cada número (`_indices/`,
+`_pages/02-edicion-digital.html`), las fichas e índices de figuras, obras y lugares
+(`_fichas/`), los datos del buscador (`assets/data/busqueda.json`) y los pasajes que
+enlaza la red (`sigma-viz/data/pasajes.json`) se generan a partir de los archivos TEI con:
 
 ```bash
 python TEI/build_edition.py
@@ -69,18 +71,21 @@ La página de bibliografía (`_recursos/05-biblio.md`) se genera a partir de
 python TEI/build_biblio.py
 ```
 
-Si se regenera el pipeline de visualizaciones, volver a cargar los enlaces a
-Wikidata en el grafo (los pierde el exportador):
+Conviene regenerar primero las visualizaciones y después la edición, porque las
+fichas enlazan a las figuras del grafo.
 
-```bash
-python TEI/enrich_graph_wikidata.py
-```
+### Corregir nombres sin tocar el XML
+
+`TEI/curaduria.json` reúne las correcciones de presentación que se aplican al
+generar la edición y las visualizaciones: nombres, fechas, personas duplicadas,
+firmas de los índices y autores/as traducidos o reproducidos (que no se cuentan
+como colaboradores/as).
 
 ## Editores digitales
 
-Federico Cortés, Juan Manuel Franca, Gimena del Rio Riande y Gabriel Calarco (eds.).
+Federico Cortés, Matei Chihaia, Juan Manuel Franca, Gimena del Rio Riande y Gabriel Calarco (eds.).
 
-Citar esta edición como: Cortés, Federico, Franca, Juan Manuel, del Rio Riande, Gimena,
+Citar esta edición como: Cortés, Federico, Chihaia, Matei, Franca, Juan Manuel, del Rio Riande, Gimena,
 Calarco, Gabriel (eds.). (2026). *Revista SITIO. Edición crítica digital*. HD LAB.
 https://hdlab.space/revista-sitio-digital/. ISSN 3072-7715.
 

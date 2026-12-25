@@ -6,6 +6,7 @@ from datetime import datetime
 from collections import Counter, defaultdict
 
 from .config import ISSUE_FILES, ISSUE_YEARS, OUTPUT_DIR, REGION_COLORS
+from .curation import REPRODUCED
 from .tei_parser import get_root, extract_citations, load_person_data
 
 
@@ -32,7 +33,7 @@ def export_flows_json(output_path):
     # Build flows for top contributors (min 20 citations)
     contributors = []
     for aid, total in author_totals.most_common():
-        if total < 20:
+        if total < 20 or aid in REPRODUCED:
             continue
         pdata = persons.get(aid, {})
         flows = dict(author_flows[aid])

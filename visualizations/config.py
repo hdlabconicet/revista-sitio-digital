@@ -163,6 +163,21 @@ COMMUNITY_COLORS = [
     '#607d8b', '#8bc34a', '#ffc107', '#03a9f4', '#673ab7',
 ]
 
+# Palette of the citation network (sigma-viz). Communities take the colours by
+# number; periods follow a ramp from the oldest to the most recent.
+NETWORK_COLORS = [
+    '#a9d3b0', '#9fcfd6', '#edb4c6', '#e9a79c', '#f2d98f', '#a9bfe6', '#f3bf93',
+    '#d8c3a0', '#8fafc9', '#c7b3e2', '#c9b1a6', '#cbd897', '#c2c4c8',
+]
+NETWORK_COMMUNITY_ORDER = [2, 5, 6, 0, 12, 7, 8, 3, 1, 4, 9, 11, 10]
+NETWORK_PERIOD_RAMP = ['#f0cf8f', '#e8a9b4', '#93aede']
+NETWORK_UNKNOWN = '#c9c5bf'
+NETWORK_REGIONS = [
+    'Western Europe', 'Latin America', 'North America',
+    'Southern Europe / Classical', 'Eastern Europe', 'Scandinavia', 'Asia',
+    'Middle East',
+]
+
 # --- Matplotlib style ---
 MPL_STYLE = 'seaborn-v0_8-darkgrid'
 MPL_DPI = 150

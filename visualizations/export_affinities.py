@@ -6,6 +6,7 @@ from datetime import datetime
 from collections import Counter, defaultdict
 
 from .config import ISSUE_FILES, ISSUE_YEARS, OUTPUT_DIR, REGION_COLORS
+from .curation import REPRODUCED
 from .tei_parser import get_root, extract_citations, load_person_data
 
 
@@ -40,8 +41,9 @@ def export_affinities_json(output_path):
             region = persons.get(tid, {}).get('region', 'Other/Unknown')
             author_region_counts[aid][region] += 1
 
-    # Filter to authors with at least 5 citations
-    active_authors = [aid for aid, cites in author_citations.items() if len(cites) >= 5]
+    # Filter to SITIO contributors with at least 5 citations
+    active_authors = [aid for aid, cites in author_citations.items() if len(cites) >= 5
+                      and aid not in REPRODUCED]
     active_authors.sort(key=lambda x: -len(author_citations[x]))
 
     # Compute pairwise Jaccard similarity

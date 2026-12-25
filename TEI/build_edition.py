@@ -5,10 +5,10 @@ For each issue, every top-level <body>/<div> (an article / section) becomes one
 reading page written to `_txtxpagina/`, and a table of contents is written to
 `_pages/02-edicion-digital.html` (permalink /indice/).
 
-Inline annotations are preserved: <persName ref="#id"> gets a balloon tooltip
-with the figure's name and dates (resolved against listPerson.xml); <placeName>,
-<term> and <bibl> get light styling; editorial <note> elements become
-collapsible asides.
+Inline annotations are preserved: people, places and works with a known @ref get
+a balloon tooltip and a link to their own page, built by fichas.py together with
+the indexes and the search data; <term> and <bibl> get light styling; editorial
+<note> elements become collapsible asides.
 
 Usage (from the repo root or the TEI/ directory):
 
@@ -23,6 +23,9 @@ import re
 from pathlib import Path
 
 import lxml.etree as ET
+
+import build_biblio
+import fichas
 
 # --- Paths / constants -------------------------------------------------------
 TEI_NS = "http://www.tei-c.org/ns/1.0"
@@ -61,6 +64,10 @@ EXCLUDED_NOTE_TYPES = {"interpretation"}
 EXCLUDED_NOTE_IDS = set()
 
 PERSONS = {}  # populated by load_persons()
+
+# Presentation corrections (names, dates, duplicates, signatures) that leave
+# the TEI sources untouched.
+CURATION = json.loads((TEI_DIR / "curaduria.json").read_text(encoding="utf-8"))
 
 GRAPH_JSON = REPO / "sigma-viz" / "data" / "sigma_graph.json"
 GRAPH_NODE_KEYS = set()  # populated by load_graph_keys(); keys == listPerson xml:ids
@@ -133,18 +140,33 @@ def load_persons():
         if not pid:
             continue
         pn = person.find("tei:persName", NS)
+        dates = CURATION["fechas"].get(pid, {})
+        surnames = pn.findall("tei:surname", NS) if pn is not None else []
+        wikidata = [
+            i.text.strip() for i in person.findall(".//tei:idno", NS)
+            if i.get("subtype") == "wikidata" and i.text
+        ]
         PERSONS[pid] = {
-            "name": format_person_name(pn),
-            "birth": get_year(person.find("tei:birth/tei:date", NS)),
-            "death": get_year(person.find("tei:death/tei:date", NS)),
+            "name": CURATION["nombres"].get(pid) or format_person_name(pn),
+            "birth": dates.get("birth", get_year(person.find("tei:birth/tei:date", NS))),
+            "death": dates.get("death", get_year(person.find("tei:death/tei:date", NS))),
+            "surname": collapse_ws(" ".join(s.text or "" for s in surnames)),
+            "wikidata": wikidata[0] if wikidata else "",
         }
+        PERSONS[pid]["span"] = life_span(PERSONS[pid]["birth"], PERSONS[pid]["death"])
     return PERSONS
 
 
 def load_graph_keys():
     if GRAPH_JSON.exists():
         data = json.loads(GRAPH_JSON.read_text(encoding="utf-8"))
-        GRAPH_NODE_KEYS.update(n["key"] for n in data.get("nodes", []))
+        for node in data.get("nodes", []):
+            GRAPH_NODE_KEYS.add(node["key"])
+            # Same (shorter) name as in the network: "James Joyce", not
+            # "James Augustine Aloysius Joyce".
+            label = node.get("attributes", node).get("label")
+            if label and node["key"] in PERSONS:
+                PERSONS[node["key"]]["name"] = label
     return GRAPH_NODE_KEYS
 
 
@@ -179,6 +201,34 @@ def load_places():
     return PLACES
 
 
+WORKS = {}  # populated by load_works(): id -> {title, authors, author_ids, …}
+
+
+def load_works():
+    root = ET.parse(str(TEI_DIR / "listBibl.xml")).getroot()
+    for bibl in root.findall(".//tei:bibl", NS):
+        wid = bibl.get(XML_ID)
+        title = bibl.find("tei:title", NS)
+        if not wid or title is None:
+            continue
+        title = collapse_ws("".join(title.itertext())).strip("“”\"")
+        year = build_biblio.get_year(bibl)
+        refs = " ".join(a.get("ref") or "" for a in bibl.findall("tei:author", NS)).split()
+        wikidata = [
+            i.text.strip() for i in bibl.findall("tei:idno", NS)
+            if "wikidata" in (i.get("subtype") or "") and i.text
+        ]
+        WORKS[wid] = {
+            "title": title,
+            "sort": build_biblio.sort_key(title),
+            "authors": build_biblio.format_authors(bibl),
+            "author_ids": [CURATION["alias"].get(r.lstrip("#"), r.lstrip("#")) for r in refs],
+            "year": fmt_year(int(year)) if year else "",
+            "wikidata": wikidata[0] if wikidata else "",
+        }
+    return WORKS
+
+
 # --- TEI -> HTML -------------------------------------------------------------
 def render_children(el):
     out = []
@@ -194,37 +244,39 @@ def render_children(el):
 def person_span(el, inner):
     ref = (el.get("ref") or "").split()
     pid = ref[0].lstrip("#") if ref else ""
+    pid = CURATION["alias"].get(pid, pid)
     info = PERSONS.get(pid)
     if not (info and info.get("name")):
         # Fictional characters and other unresolved names: plain text — an
         # underline is a promise that something responds.
         return inner
     tip = info["name"]
-    span = life_span(info.get("birth"), info.get("death"))
-    if span:
-        tip = f"{tip} ({span})"
-    if pid in GRAPH_NODE_KEYS:
-        # Reading pages live at {baseurl}/ed/<slug>/, so ../../ resolves to the
-        # site root regardless of baseurl (the body is inside {% raw %}).
-        return (
-            f'<a class="ann ann-person ann-linked" '
-            f'href="../../sigma-viz/?node={esc_attr(pid)}" '
-            f'target="_blank" rel="noopener" '
-            f'data-balloon="{esc_attr(tip + " · Ver en la red de citas")}" '
-            f'data-balloon-pos="up">{inner}</a>'
-        )
+    if info["span"]:
+        tip = f"{tip} ({info['span']})"
+    if INDEX.has_page(fichas.PERSON, pid):
+        return entity_link(el, fichas.PERSON, pid, "ann ann-person ann-linked",
+                           f"{tip} · Ver ficha", inner)
     return (
         f'<span class="ann ann-person" data-balloon="{esc_attr(tip)}" '
         f'data-balloon-pos="up">{inner}</span>'
     )
 
 
+def entity_link(el, kind, ident, classes, tip, inner):
+    # Reading pages live at {baseurl}/ed/<slug>/, so ../../ resolves to the
+    # site root regardless of baseurl (the body is inside {% raw %}).
+    anchor = f' id="{el.get("mention")}"' if el.get("mention") else ""
+    return (
+        f'<a class="{classes}"{anchor} href="../../{kind}/{esc_attr(ident)}/" '
+        f'data-balloon="{esc_attr(tip)}" data-balloon-pos="up">{inner}</a>'
+    )
+
+
 def place_span(el, inner):
-    ref = (el.get("ref") or "").split()
-    pid = ref[0].lstrip("#") if ref else ""
-    info = PLACES.get(pid)
-    if not (info and info.get("uri")):
+    pid = INDEX.resolve(fichas.PLACE, el.get("ref"))
+    if not pid or not INDEX.has_page(fichas.PLACE, pid):
         return inner
+    info = PLACES[pid]
     tip_parts = []
     if info.get("name") and collapse_ws(info["name"]) != collapse_ws(
         re.sub(r"<[^>]+>", "", inner)
@@ -232,13 +284,24 @@ def place_span(el, inner):
         tip_parts.append(info["name"])
     if info.get("country"):
         tip_parts.append(info["country"])
-    tip_parts.append(f"Ver en {info['source']}")
-    tip = " · ".join(tip_parts)
-    return (
-        f'<a class="ann ann-place ann-linked" href="{esc_attr(info["uri"])}" '
-        f'target="_blank" rel="noopener" data-balloon="{esc_attr(tip)}" '
-        f'data-balloon-pos="up">{inner}</a>'
-    )
+    tip_parts.append("Ver ficha")
+    return entity_link(el, fichas.PLACE, pid, "ann ann-place ann-linked",
+                       " · ".join(tip_parts), inner)
+
+
+def work_span(el, inner):
+    wid = INDEX.resolve(fichas.WORK, el.get("ref"))
+    inner = f'<em class="tei-title">{inner}</em>'
+    if not wid:
+        return inner
+    work = WORKS[wid]
+    title = work["title"]
+    if len(title) > 70:
+        title = title[:70].rsplit(" ", 1)[0] + "…"
+    tip = (f"{work['authors']}. " if work["authors"] else "") + title
+    if work["year"]:
+        tip += f" ({work['year']})"
+    return entity_link(el, fichas.WORK, wid, "ann ann-work ann-linked", f"{tip} · Ver ficha", inner)
 
 
 def note_excluded(el):
@@ -246,6 +309,9 @@ def note_excluded(el):
         return True
     ident = el.get(XML_ID) or (el.get("target") or "").lstrip("#")
     return bool(ident) and ident in EXCLUDED_NOTE_IDS
+
+
+INDEX = fichas.Mentions(PERSONS, PLACES, WORKS, CURATION, note_excluded)
 
 
 # Notes render as superscript calls in the text; their content is gathered
@@ -483,7 +549,7 @@ def render_node(el):
         return render_flow(el, el.get(XML_ID))
     inner = render_children(el)
 
-    if tag == "persName":
+    if tag == "persName" or (tag in ("author", "name") and el.get("ref")):
         return person_span(el, inner)
     if tag == "placeName":
         return place_span(el, inner)
@@ -495,7 +561,7 @@ def render_node(el):
     if tag == "bibl":
         return f'<span class="tei-bibl">{inner}</span>'
     if tag == "title":
-        return f'<em class="tei-title">{inner}</em>'
+        return work_span(el, inner)
     if tag == "foreign":
         return f'<em class="tei-foreign">{inner}</em>'
     if tag == "hi":
@@ -551,6 +617,12 @@ TYPE_LABELS = {
 TITLE_EXCLUDE = {"note", "bibl"}
 
 
+def own_title(div):
+    """Title of a piece inside an article, or an empty string."""
+    head = div.find("tei:head", NS)
+    return collapse_ws(head_title_text(head)) if head is not None else ""
+
+
 def head_title_text(el):
     # Like itertext(), but skips note/bibl subtrees (their text is not part of
     # the title) while keeping every element's tail.
@@ -581,6 +653,9 @@ def article_authors(div):
         if local(el) in ("byline", "docAuthor"):
             text = collapse_ws("".join(el.itertext()))
             text = re.sub(r"^por\s+", "", text, flags=re.I).strip(" .,;:")
+            # The index shows normalised names; the byline in the text itself
+            # keeps the original spelling.
+            text = CURATION["firmas"].get(text, text)
             if text and text not in names:
                 names.append(text)
     if not names:
@@ -628,6 +703,9 @@ def main():
     load_places()
     print(f"Loaded {len(PLACES)} places from listPlaces2.xml")
 
+    load_works()
+    print(f"Loaded {len(WORKS)} works from listBibl.xml")
+
     OUT_DIR.mkdir(exist_ok=True)
     IDX_DIR.mkdir(exist_ok=True)
     # Remove previously generated pages so the build stays in sync.
@@ -636,30 +714,42 @@ def main():
     for old in IDX_DIR.glob("*.html"):
         old.unlink()
 
-    total = 0
-    order = 0
-
+    # First pass: read every issue and index its mentions, so that the pages
+    # know what they can link to.
+    articles = []
     for issue in ISSUES:
         path = TEI_DIR / issue["file"]
         if not path.exists():
             print(f"  WARNING: {issue['file']} not found, skipping")
             continue
-        root = ET.parse(str(path)).getroot()
-        body = root.find(".//tei:body", NS)
+        body = ET.parse(str(path)).getroot().find(".//tei:body", NS)
         if body is None:
             print(f"  WARNING: no <body> in {issue['file']}")
             continue
+        for i, div in enumerate([c for c in body if local(c) == "div"], start=1):
+            article = {
+                "slug": f"{issue['key']}-{i:02d}",
+                "title": article_title(div),
+                "authors": article_authors(div),
+                "issue": issue["label"],
+                "year": issue["year"],
+            }
+            INDEX.add_article(article, div, own_title)
+            articles.append((issue, article, div))
 
-        articles = [c for c in body if local(c) == "div"]
+    # Second pass: render.
+    order = 0
+    for issue in ISSUES:
         entries = []
-        for i, div in enumerate(articles, start=1):
+        for owner, article, div in articles:
+            if owner is not issue:
+                continue
             order += 1
-            title = article_title(div)
-            authors = article_authors(div)
-            slug = f"{issue['key']}-{i:02d}"
+            slug, title, authors = article["slug"], article["title"], article["authors"]
             permalink = f"/ed/{slug}/"
             del ARTICLE_NOTES[:]
             body_html = render_article_body(div) + render_notes_section()
+            INDEX.drop_missing_anchors(slug, body_html)
 
             page = (
                 "---\n"
@@ -682,11 +772,11 @@ def main():
             entries.append((title, permalink, authors))
 
         write_issue_index(issue, entries)
-        total += len(entries)
         print(f"  {issue['file']}: {len(entries)} articles")
 
     write_landing()
-    print(f"Done: {total} reading pages across {len(ISSUES)} issues.")
+    fichas.Pages(INDEX, REPO, GRAPH_NODE_KEYS).write_all()
+    print(f"Done: {order} reading pages across {len(ISSUES)} issues.")
 
 
 def write_issue_index(issue, entries):
@@ -734,7 +824,9 @@ def write_landing():
         "</div>",
         "",
         "<p>Edición crítica digital de los seis números de <i>Revista SITIO</i> "
-        "(Buenos Aires, 1981&ndash;1987), codificada en TEI-XML.</p>",
+        "(Buenos Aires, 1981&ndash;1987), codificada en TEI-XML. Las personas, los lugares y "
+        'las obras de cada texto llevan a su ficha; también se los puede '
+        '<a href="{{ site.baseurl }}/explorar/">explorar y buscar</a> en toda la revista.</p>',
         "",
         '<div class="tapa-grid">',
     ]

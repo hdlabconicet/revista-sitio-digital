@@ -1,0 +1,19 @@
+---
+layout: default
+title: Explorar
+permalink: /explorar/
+type: extras
+excerpt: Buscador e índices de figuras, obras y lugares de Revista SITIO.
+---
+<div class="container mx-auto px-2 mt-4 ficha">
+  {% include explorar_nav.html %}
+  <h1 class="header-title ficha-titulo">Explorar la revista</h1>
+  <p class="ficha-sub">Buscador en el texto completo de los seis números, e índices de las figuras, las obras y los lugares que aparecen en ellos.</p>
+  <div class="col-1 sm-width-full border-top-thick mb-2"></div>
+
+  <input class="ficha-filtro" id="buscar" type="search" data-base="{{ site.baseurl }}"
+         placeholder="Palabra o frase (mínimo 3 letras)" aria-label="Buscar en la revista" autocomplete="off">
+  <p class="ficha-sub" id="buscar-estado" role="status">No distingue tildes ni mayúsculas.</p>
+  <div id="buscar-resultados"></div>
+</div>
+<script src="{{ site.baseurl }}/assets/js/busqueda.js"></script>

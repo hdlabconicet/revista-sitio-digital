@@ -24,6 +24,7 @@ La edición comprende:
 - El **reconocimiento óptico de caracteres (OCR)** de la edición facsimilar con **Transkribus**, para el cual entrenamos un modelo específico de reconocimiento de español impreso en revistas literarias.
 - La **codificación TEI-XML** de los seis números de la revista, con marcado de personas, lugares, obras y organizaciones citadas.
 - Un **pipeline de análisis** en Python que, a partir de ese marcado, construye la red de citas, detecta comunidades intelectuales y calcula medidas de centralidad.
+- **Fichas e índices** de figuras, obras y lugares, con cada pasaje donde aparecen, y un **buscador** en el texto completo.
 - Seis **visualizaciones interactivas** que ofrecen distintas lecturas de esa red.
 
 Puede consultar los detalles del procedimiento en la sección [Recursos]({{ site.baseurl }}/recursos/).
@@ -33,8 +34,8 @@ Puede consultar los detalles del procedimiento en la sección [Recursos]({{ site
 - **6** números codificados (1981–1987).
 - **919** personas identificadas y **269** lugares.
 - **632** referencias bibliográficas citadas.
-- Una red de **767 figuras** conectadas por **1347 citas**, organizadas en **13 comunidades intelectuales**.
-- **36** colaboradores/as de la revista y **731** figuras citadas.
+- Una red de **763 figuras** conectadas por **1345 citas**, organizadas en **13 comunidades intelectuales**.
+- **50** colaboradores/as de la revista y **20** autores/as traducidos o reproducidos en sus páginas.
 
 ## Créditos
 
@@ -46,6 +47,6 @@ Esta edición se comparte bajo licencia [Creative Commons Atribución 4.0 Intern
 
 ### Cómo citar
 
-Cortés, Federico, Franca, Juan Manuel, del Rio Riande, Gimena, Calarco, Gabriel (eds.). (2026). *Revista SITIO. Edición crítica digital*. HD LAB. <{{ site.url }}{{ site.baseurl }}/>. ISSN 3072-7715 [Fecha de consulta].
+Cortés, Federico, Chihaia, Matei, Franca, Juan Manuel, del Rio Riande, Gimena, Calarco, Gabriel (eds.). (2026). *Revista SITIO. Edición crítica digital*. HD LAB. <{{ site.url }}{{ site.baseurl }}/>. ISSN 3072-7715 [Fecha de consulta].
 
 </div>

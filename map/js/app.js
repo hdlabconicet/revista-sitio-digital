@@ -47,7 +47,7 @@
           '<div class="comm-period-label">' + esc(periodInfo) + '</div>' +
         '</div>' +
         '<div class="comm-details">' +
-          '<h4>Colaboradores/as que citan esta comunidad</h4>' +
+          '<h4>Quiénes citan esta comunidad en SITIO</h4>' +
           buildContributors(comm.top_contributors) +
           '<h4>Todos los miembros (' + comm.size + ')</h4>' +
           buildMemberList(comm.members) +

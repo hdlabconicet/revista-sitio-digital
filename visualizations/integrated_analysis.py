@@ -57,8 +57,10 @@ def build_enriched_network(citations, persons):
         source_data = persons.get(source, {})
         target_data = persons.get(target, {})
 
-        # Add source node
-        if source not in G:
+        # Add source node (it may already be there as a cited figure)
+        if source in G:
+            G.nodes[source]['node_type'] = 'author'
+        else:
             G.add_node(source,
                        label=source_data.get('name', source),
                        node_type='author',

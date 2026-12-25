@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+
+{% include head.html %}
+
+<body class="font-smoothing" id="content">
+
+  {% include header.html %}
+
+  <div class="container mx-auto px-2 mt-4 ficha">
+    {% include explorar_nav.html %}
+    <h1 class="header-title ficha-titulo">{% if page.section == "obra" %}<em>{{ page.title | escape }}</em>{% else %}{{ page.title | escape }}{% endif %}</h1>
+    {% if page.subtitle != "" %}<p class="ficha-sub">{{ page.subtitle }}</p>{% endif %}
+    <div class="col-1 sm-width-full border-top-thick mb-2"></div>
+
+    {{ content }}
+  </div>
+
+  <script src="{{ site.baseurl }}/assets/js/fichas.js"></script>
+  {% include footer.html %}
+
+</body>
+
+</html>

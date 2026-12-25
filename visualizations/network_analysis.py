@@ -12,6 +12,7 @@ from pathlib import Path
 from datetime import datetime
 
 from .config import NS, COMMUNITY_COLORS
+from .curation import keep_community_numbers
 from .tei_parser import clean_id, load_person_data, extract_citations
 
 
@@ -512,6 +513,8 @@ def run_network_analysis(citations, persons, output_dir):
         return
 
     metrics, node_metrics = calculate_network_metrics(G)
+    if citations['issue_id'] == 'full_corpus':
+        metrics['communities'] = keep_community_numbers(metrics['communities'])
     analysis = analyze_citation_patterns(G, edge_details, names_dict, author_texts)
     generate_enhanced_visualization(G, metrics, names_dict, output_dir / 'network_visualization.html')
     export_results(G, metrics, node_metrics, analysis, names_dict, person_metadata, output_dir)

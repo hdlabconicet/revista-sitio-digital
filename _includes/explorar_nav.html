@@ -1,0 +1,6 @@
+<nav class="explorar-nav" aria-label="Explorar la edición">
+  <a href="{{ site.baseurl }}/explorar/"{% if page.url == "/explorar/" %} aria-current="page"{% endif %}>Buscar</a>
+  <a href="{{ site.baseurl }}/figuras/"{% if page.url == "/figuras/" or page.section == "figura" %} aria-current="page"{% endif %}>Figuras</a>
+  <a href="{{ site.baseurl }}/obras/"{% if page.url == "/obras/" or page.section == "obra" %} aria-current="page"{% endif %}>Obras</a>
+  <a href="{{ site.baseurl }}/lugares/"{% if page.url == "/lugares/" or page.section == "lugar" %} aria-current="page"{% endif %}>Lugares</a>
+</nav>

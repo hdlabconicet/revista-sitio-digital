@@ -14,7 +14,7 @@ El procedimiento parte del marcado de citas (`persName`, `placeName`, `bibl`) en
 El código está disponible en el directorio [`visualizations/`](https://github.com/hdlabconicet/revista-sitio-digital/tree/main/visualizations) del repositorio. Para regenerar las visualizaciones desde el XML:
 
 ```bash
-pip install lxml networkx pyvis pandas matplotlib fa2
+pip install lxml networkx pyvis pandas matplotlib seaborn numpy scipy
 python -m visualizations.run_all
 ```
 
