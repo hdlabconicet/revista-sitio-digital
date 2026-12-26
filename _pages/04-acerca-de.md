@@ -25,7 +25,7 @@ La edición comprende:
 - La **codificación TEI-XML** de los seis números de la revista, con marcado de personas, lugares, obras y organizaciones citadas.
 - Un **pipeline de análisis** en Python que, a partir de ese marcado, construye la red de citas, detecta comunidades intelectuales y calcula medidas de centralidad.
 - **Fichas e índices** de figuras, obras y lugares, con cada pasaje donde aparecen, y un **buscador** en el texto completo.
-- Seis **visualizaciones interactivas** que ofrecen distintas lecturas de esa red.
+- Cuatro **visualizaciones interactivas** que ofrecen distintas lecturas de esa red.
 
 Puede consultar los detalles del procedimiento en la sección [Recursos]({{ site.baseurl }}/recursos/).
 

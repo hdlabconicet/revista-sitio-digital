@@ -28,9 +28,7 @@ revista-sitio-digital/
 ├── sigma-viz/              # Explorador de red (Sigma.js)
 ├── map/                    # Comunidades intelectuales
 ├── timeline/               # Biografías de figuras
-├── contributors/           # Afinidades editoriales
 ├── flows/                  # Flujos de citación
-├── shadows/                # Resistencias
 │
 ├── shared/                 # Estilos compartidos
 └── server.py               # Servidor HTTP local para desarrollo

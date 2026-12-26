@@ -20,10 +20,8 @@ from .prosopography_analysis import run_prosopography_analysis
 from .integrated_analysis import run_integrated_analysis
 from .export_sigma import export_sigma_json
 from .export_figures import export_figures_json
-from .export_affinities import export_affinities_json
 from .export_communities import export_communities_json
 from .export_flows import export_flows_json
-from .export_shadows import export_shadows_json
 from .bibliography_analysis import run_bibliography_analysis
 from .comparative_analysis import run_comparative_analysis
 
@@ -149,10 +147,8 @@ def main():
         print(f"{'='*60}")
         export_sigma_json(PROJECT_ROOT / "sigma-viz" / "data" / "sigma_graph.json")
         export_figures_json(PROJECT_ROOT / "timeline" / "data" / "figures_data.json")
-        export_affinities_json(PROJECT_ROOT / "contributors" / "data" / "affinities_data.json")
         export_communities_json(PROJECT_ROOT / "map" / "data" / "communities_data.json")
         export_flows_json(PROJECT_ROOT / "flows" / "data" / "flows_data.json")
-        export_shadows_json(PROJECT_ROOT / "shadows" / "data" / "shadows_data.json")
 
     print(f"\nPipeline complete. Outputs in: {OUTPUT_DIR.absolute()}")
 
