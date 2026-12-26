@@ -5,7 +5,7 @@ from pathlib import Path
 from datetime import datetime
 from collections import Counter, defaultdict
 
-from .config import ISSUE_FILES, OUTPUT_DIR, REGION_COLORS, COMMUNITY_COLORS
+from .config import ISSUE_FILES, OUTPUT_DIR, NETWORK_COMMUNITY_COLORS, NETWORK_UNKNOWN
 from .tei_parser import get_root, extract_citations, load_person_data
 
 
@@ -95,7 +95,7 @@ def export_communities_json(output_path):
         communities.append({
             'id': cid,
             'size': len(members),
-            'color': COMMUNITY_COLORS[cid % len(COMMUNITY_COLORS)],
+            'color': NETWORK_COMMUNITY_COLORS.get(cid, NETWORK_UNKNOWN),
             'top_region': regions.most_common(1)[0][0] if regions else 'Unknown',
             'top_period': periods.most_common(1)[0][0] if periods else 'Unknown',
             'median_birth_year': median_birth,

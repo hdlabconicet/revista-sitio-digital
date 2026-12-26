@@ -1,18 +1,57 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #1a1a2e; color: #eee; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-#top-bar { display: flex; align-items: center; padding: 8px 16px; background: #16213e; border-bottom: 1px solid #0f3460; flex-shrink: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #ffffff; color: #2b2826; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+#top-bar { display: flex; align-items: center; padding: 8px 16px; background: #faf9f8; border-bottom: 1px solid #d7d5d1; flex-shrink: 0; }
 #title-section h1 { font-size: 18px; font-weight: 600; }
-#title-section .subtitle { font-size: 12px; color: #8899aa; margin-left: 8px; }
+#title-section .subtitle { font-size: 12px; color: #6b655f; margin-left: 8px; }
 #main { flex: 1; overflow-y: auto; padding: 20px; }
 
 .flow-row { display: flex; align-items: center; margin-bottom: 6px; }
-.flow-label { width: 180px; text-align: right; padding-right: 12px; font-size: 13px; color: #aabbcc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.flow-bar { flex: 1; display: flex; height: 24px; border-radius: 3px; overflow: hidden; }
-.flow-segment { height: 100%; position: relative; transition: opacity 0.2s; }
-.flow-segment:hover { opacity: 0.8; }
-.flow-segment:hover::after { content: attr(data-label); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: #0f1a2e; padding: 2px 8px; border-radius: 3px; font-size: 11px; white-space: nowrap; z-index: 5; color: #eee; }
-.flow-total { width: 50px; text-align: right; font-size: 12px; color: #667788; padding-left: 8px; }
+.flow-label { width: 180px; text-align: right; padding-right: 12px; font-size: 13px; color: #423f38; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flow-bar { flex: 1; display: flex; height: 24px; position: relative; }
+.flow-segment { height: 100%; box-shadow: inset 0 0 0 1px rgba(43, 40, 38, .28); }
+.flow-segment:first-child { border-radius: 3px 0 0 3px; }
+.flow-segment:last-child { border-radius: 0 3px 3px 0; }
+.flow-segment:only-child { border-radius: 3px; }
+/* El cartel se ubica respecto de la barra entera: así no se corta en los bordes. */
+.flow-segment:hover { box-shadow: inset 0 0 0 2px #2b2826; }
+.flow-segment:hover::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: calc(100% + 3px);
+    left: 0;
+    background: #2b2826;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 5;
+    color: #fff;
+    pointer-events: none;
+}
+.flow-total { width: 50px; text-align: right; font-size: 12px; color: #6b655f; padding-left: 8px; }
 
 .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; font-size: 12px; }
 .legend-item { display: flex; align-items: center; gap: 4px; }
-.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(43, 40, 38, .4); }
+
+/* Celulares: el mismo corte que la red (../sigma-viz/css/style.css). */
+@media (max-width: 640px), (pointer: coarse) and (max-height: 440px) {
+    body { height: 100dvh; }
+    #title-section .subtitle { display: block; margin: 2px 0 0; }
+
+    #main { min-height: 0; padding: 14px 12px; }
+    .legend { gap: 8px 12px; margin-bottom: 14px; font-size: 13px; }
+
+    /* Nombre y total arriba; la barra, debajo y a todo el ancho. */
+    .flow-row { flex-wrap: wrap; margin-bottom: 12px; }
+    .flow-label { flex: 1; width: auto; padding: 0 0 3px; text-align: left; font-size: 14px; }
+    .flow-total { order: 1; font-size: 13px; }
+    .flow-bar { order: 2; flex: 0 0 100%; }
+}
+
+/* Celular apaisado: título en una fila para dejar lugar al contenido. */
+@media (pointer: coarse) and (max-height: 440px) and (min-width: 480px) {
+    #top-bar { padding: 4px 8px; }
+    #title-section h1 { font-size: 16px; }
+    #title-section .subtitle { margin: 0; }
+}

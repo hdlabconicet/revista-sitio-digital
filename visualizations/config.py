@@ -177,6 +177,12 @@ NETWORK_REGIONS = [
     'Southern Europe / Classical', 'Eastern Europe', 'Scandinavia', 'Asia',
     'Middle East',
 ]
+# The same colours, by name, for the other published visualizations.
+NETWORK_REGION_COLORS = {
+    **dict(zip(NETWORK_REGIONS, NETWORK_COLORS)),
+    'Other/Unknown': NETWORK_UNKNOWN,
+}
+NETWORK_COMMUNITY_COLORS = dict(zip(NETWORK_COMMUNITY_ORDER, NETWORK_COLORS))
 
 # --- Matplotlib style ---
 MPL_STYLE = 'seaborn-v0_8-darkgrid'

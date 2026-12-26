@@ -5,7 +5,7 @@ from pathlib import Path
 from datetime import datetime
 from collections import Counter, defaultdict
 
-from .config import ISSUE_FILES, ISSUE_YEARS, OUTPUT_DIR, REGION_COLORS
+from .config import ISSUE_FILES, ISSUE_YEARS, OUTPUT_DIR, NETWORK_REGION_COLORS, NETWORK_UNKNOWN
 from .tei_parser import get_root, extract_citations, load_person_data
 
 
@@ -108,7 +108,7 @@ def export_figures_json(output_path):
             'issues': issue_data,
             'cited_by': top_cited_by,
             'co_cited': top_co_cited,
-            'color': REGION_COLORS.get(region, '#95a5a6'),
+            'color': NETWORK_REGION_COLORS.get(region, NETWORK_UNKNOWN),
         })
 
     figures.sort(key=lambda x: -x['total_citations'])

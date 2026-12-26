@@ -2,13 +2,13 @@
     display: flex;
     gap: 2px;
     padding: 6px 16px;
-    background: #0f1a2e;
-    border-bottom: 1px solid #0f3460;
+    background: #f3f1ee;
+    border-bottom: 1px solid #d7d5d1;
     font-size: 13px;
 }
 
 #sitio-nav a {
-    color: #8899aa;
+    color: #6b655f;
     text-decoration: none;
     padding: 4px 12px;
     border-radius: 3px;
@@ -16,24 +16,52 @@
 }
 
 #sitio-nav a:hover {
-    color: #eee;
-    background: #16213e;
+    color: #2b2826;
+    background: #d7d5d1;
 }
 
-#sitio-nav a.active {
-    color: #eee;
-    background: #0f3460;
+#sitio-nav a.active,
+#sitio-nav a.active:hover {
+    color: #fff;
+    background: #b54545;
 }
 
 #sitio-nav a.home-link {
-    color: #b9c2cf;
+    color: #423f38;
     margin-right: 10px;
-    border-right: 1px solid #0f3460;
+    border-right: 1px solid #d7d5d1;
     padding-right: 16px;
     border-radius: 0;
 }
 
 #sitio-nav a.home-link:hover {
-    color: #fff;
-    background: #16213e;
+    color: #2b2826;
+    background: #d7d5d1;
+}
+
+/* Celulares: la barra se desliza sola, sin ensanchar la página.
+   El mismo corte está en las hojas de estilo de cada visualización. */
+@media (max-width: 640px), (pointer: coarse) and (max-height: 440px) {
+    #sitio-nav {
+        flex-shrink: 0;
+        padding: 6px 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        font-size: 14px;
+    }
+    #sitio-nav::-webkit-scrollbar { display: none; }
+    #sitio-nav a { flex-shrink: 0; padding: 8px 12px; white-space: nowrap; }
+    /* "Inicio" queda siempre a la vista. */
+    #sitio-nav a.home-link {
+        position: sticky;
+        left: -8px;
+        z-index: 1;
+        margin-right: 4px;
+        padding-right: 12px;
+        background: #f3f1ee;
+    }
+}
+
+@media (pointer: coarse) and (max-height: 440px) and (min-width: 480px) {
+    #sitio-nav { padding: 2px 8px; }
 }

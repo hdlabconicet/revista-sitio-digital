@@ -281,6 +281,7 @@ a.ann-place {
   color: $gray-dark;
   font-size: 0.85em;
   white-space: nowrap;
+  @media (max-width: 600px) { white-space: normal; }
 }
 
 .issue-meta {
@@ -353,6 +354,8 @@ a.ann-place {
   // Block quotes inside <p> make the browser close the paragraph early, so
   // trailing sentence fragments become bare text nodes; keep them at body size.
   font-size: $prose-font-size;
+  // Una palabra más larga que la pantalla se parte en vez de ensancharla.
+  overflow-wrap: break-word;
 
   blockquote {
     font-style: normal;

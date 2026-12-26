@@ -1,6 +1,11 @@
 (function () {
   "use strict";
 
+  // En pantallas angostas, la barra se desliza hasta la sección actual.
+  var nav = document.getElementById("sitio-nav");
+  var current = nav.querySelector(".active");
+  nav.scrollLeft = current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+
   function esc(str) {
     if (!str) return "";
     return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -20,7 +25,7 @@
     Object.keys(data.region_totals).forEach(function (region) {
       var item = document.createElement("span");
       item.className = "legend-item";
-      item.innerHTML = '<span class="legend-dot" style="background:' + (colors[region] || "#95a5a6") + '"></span>' + region;
+      item.innerHTML = '<span class="legend-dot" style="background:' + (colors[region] || "#c9c5bf") + '"></span>' + region;
       legend.appendChild(item);
     });
     container.appendChild(legend);
@@ -46,7 +51,7 @@
         var seg = document.createElement("div");
         seg.className = "flow-segment";
         seg.style.width = pct + "%";
-        seg.style.backgroundColor = colors[region] || "#95a5a6";
+        seg.style.backgroundColor = colors[region] || "#c9c5bf";
         seg.setAttribute("data-label", esc(region) + ": " + count + " (" + Math.round(pct) + "%)");
         bar.appendChild(seg);
       });

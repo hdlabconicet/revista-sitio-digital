@@ -1,6 +1,11 @@
 (function () {
   "use strict";
 
+  // En pantallas angostas, la barra se desliza hasta la sección actual.
+  var nav = document.getElementById("sitio-nav");
+  var current = nav.querySelector(".active");
+  nav.scrollLeft = current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+
   function esc(str) {
     if (!str) return "";
     return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -79,6 +84,8 @@
 
     document.getElementById("no-selection").classList.add("hidden");
     document.getElementById("biography").classList.remove("hidden");
+    // On phones the lists sit below: go back up to the new name.
+    document.getElementById("main").scrollTop = 0;
 
     // Header
     document.getElementById("bio-name").textContent = fig.name;
@@ -93,10 +100,10 @@
     renderIssueBars(fig);
 
     // Cited by
-    renderPersonList("cited-by-list", fig.cited_by, "#e74c3c");
+    renderPersonList("cited-by-list", fig.cited_by, "#e9a79c");
 
     // Co-cited
-    renderPersonList("co-cited-list", fig.co_cited, "#3498db");
+    renderPersonList("co-cited-list", fig.co_cited, "#a9bfe6");
   }
 
   function renderIssueBars(fig) {
@@ -147,8 +154,7 @@
         var fill2 = document.createElement("div");
         fill2.className = "issue-bar-fill";
         fill2.style.width = "100%";
-        fill2.style.backgroundColor = "#f39c12";
-        fill2.style.opacity = "0.5";
+        fill2.style.backgroundColor = "#f8ecc7";
         fill2.textContent = "autor/a";
         track.appendChild(fill2);
       }
@@ -163,7 +169,7 @@
     var container = document.getElementById(containerId);
     container.innerHTML = "";
     if (!persons || !persons.length) {
-      container.innerHTML = '<div style="color:#556677;font-size:12px;">Ninguna</div>';
+      container.innerHTML = '<div style="color:#6b655f;font-size:12px;">Ninguna</div>';
       return;
     }
 

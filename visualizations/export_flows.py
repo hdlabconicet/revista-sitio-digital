@@ -5,7 +5,7 @@ from pathlib import Path
 from datetime import datetime
 from collections import Counter, defaultdict
 
-from .config import ISSUE_FILES, ISSUE_YEARS, OUTPUT_DIR, REGION_COLORS
+from .config import ISSUE_FILES, ISSUE_YEARS, OUTPUT_DIR, NETWORK_REGION_COLORS
 from .curation import REPRODUCED
 from .tei_parser import get_root, extract_citations, load_person_data
 
@@ -53,7 +53,7 @@ def export_flows_json(output_path):
     output_data = {
         'contributors': contributors,
         'region_totals': dict(region_totals.most_common()),
-        'region_colors': REGION_COLORS,
+        'region_colors': NETWORK_REGION_COLORS,
         'metadata': {
             'total_contributors': len(contributors),
             'generated': datetime.now().isoformat(),

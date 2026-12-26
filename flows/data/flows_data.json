@@ -207,15 +207,15 @@
     "Asia": 2
   },
   "region_colors": {
-    "Western Europe": "#3498db",
-    "Latin America": "#2ecc71",
-    "North America": "#e74c3c",
-    "Eastern Europe": "#9b59b6",
-    "Southern Europe / Classical": "#f39c12",
-    "Scandinavia": "#00bcd4",
-    "Asia": "#ff9800",
-    "Middle East": "#795548",
-    "Other/Unknown": "#95a5a6"
+    "Western Europe": "#a9d3b0",
+    "Latin America": "#9fcfd6",
+    "North America": "#edb4c6",
+    "Eastern Europe": "#f2d98f",
+    "Southern Europe / Classical": "#e9a79c",
+    "Scandinavia": "#a9bfe6",
+    "Asia": "#f3bf93",
+    "Middle East": "#d8c3a0",
+    "Other/Unknown": "#c9c5bf"
   },
   "metadata": {
     "total_contributors": 16,

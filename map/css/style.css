@@ -2,8 +2,8 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #1a1a2e;
-    color: #eee;
+    background: #ffffff;
+    color: #2b2826;
     height: 100vh;
     display: flex;
     flex-direction: column;
@@ -14,13 +14,13 @@ body {
     display: flex;
     align-items: center;
     padding: 8px 16px;
-    background: #16213e;
-    border-bottom: 1px solid #0f3460;
+    background: #faf9f8;
+    border-bottom: 1px solid #d7d5d1;
     flex-shrink: 0;
 }
 
 #title-section h1 { font-size: 18px; font-weight: 600; }
-#title-section .subtitle { font-size: 12px; color: #8899aa; margin-left: 8px; }
+#title-section .subtitle { font-size: 12px; color: #6b655f; margin-left: 8px; }
 
 #main {
     flex: 1;
@@ -35,15 +35,15 @@ body {
 }
 
 .comm-card {
-    background: #16213e;
-    border: 1px solid #0f3460;
+    background: #faf9f8;
+    border: 1px solid #d7d5d1;
     border-radius: 6px;
     overflow: hidden;
     cursor: pointer;
     transition: border-color 0.2s;
 }
-.comm-card:hover { border-color: #3498db; }
-.comm-card.expanded { border-color: #3498db; }
+.comm-card:hover { border-color: #b54545; }
+.comm-card.expanded { border-color: #b54545; }
 
 .comm-header {
     display: flex;
@@ -56,6 +56,7 @@ body {
     width: 14px;
     height: 14px;
     border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(43, 40, 38, .4);
     flex-shrink: 0;
 }
 
@@ -64,7 +65,7 @@ body {
 }
 
 .comm-title h3 { font-size: 14px; font-weight: 600; }
-.comm-title .comm-subtitle { font-size: 12px; color: #aabbcc; margin-top: 3px; line-height: 1.4; }
+.comm-title .comm-subtitle { font-size: 12px; color: #423f38; margin-top: 3px; line-height: 1.4; }
 
 .comm-bars {
     padding: 6px 14px 10px;
@@ -72,29 +73,29 @@ body {
 
 .comm-period-label {
     font-size: 11px;
-    color: #667788;
+    color: #6b655f;
     margin-top: 4px;
 }
 
 .comm-size {
     font-size: 22px;
     font-weight: 700;
-    color: #3498db;
+    color: #b54545;
 }
 
-.comm-size span { font-size: 11px; color: #667788; font-weight: 400; }
+.comm-size span { font-size: 11px; color: #6b655f; font-weight: 400; }
 
 .comm-details {
     display: none;
     padding: 12px 14px;
-    border-top: 1px solid #0f3460;
+    border-top: 1px solid #d7d5d1;
 }
 
 .comm-card.expanded .comm-details { display: block; }
 
 .comm-details h4 {
     font-size: 11px;
-    color: #667788;
+    color: #6b655f;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin: 10px 0 6px;
@@ -105,29 +106,33 @@ body {
 .region-bar {
     display: flex;
     height: 16px;
-    border-radius: 3px;
-    overflow: hidden;
+    position: relative;
     margin-bottom: 4px;
 }
 
 .region-segment {
     height: 100%;
-    position: relative;
+    box-shadow: inset 0 0 0 1px rgba(43, 40, 38, .28);
 }
+.region-segment:first-child { border-radius: 3px 0 0 3px; }
+.region-segment:last-child { border-radius: 0 3px 3px 0; }
+.region-segment:only-child { border-radius: 3px; }
 
+/* El cartel se ubica respecto de la barra entera: así no se corta en los bordes. */
+.region-segment:hover { box-shadow: inset 0 0 0 2px #2b2826; }
 .region-segment:hover::after {
     content: attr(data-label);
     position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0f1a2e;
-    padding: 2px 6px;
+    bottom: calc(100% + 3px);
+    left: 0;
+    background: #2b2826;
+    padding: 2px 8px;
     border-radius: 3px;
-    font-size: 10px;
+    font-size: 11px;
     white-space: nowrap;
     z-index: 5;
-    color: #eee;
+    color: #fff;
+    pointer-events: none;
 }
 
 .member-list {
@@ -140,10 +145,10 @@ body {
 
 .member-chip {
     padding: 2px 8px;
-    background: #0f1a2e;
+    background: #f0edea;
     border-radius: 3px;
     font-size: 11px;
-    color: #aabbcc;
+    color: #423f38;
 }
 
 .contributor-row {
@@ -153,4 +158,28 @@ body {
     font-size: 12px;
 }
 
-.contributor-row .count { color: #667788; }
+.contributor-row .count { color: #6b655f; }
+
+/* Celulares: el mismo corte que la red (../sigma-viz/css/style.css). */
+@media (max-width: 640px), (pointer: coarse) and (max-height: 440px) {
+    body { height: 100dvh; }
+    #title-section .subtitle { display: block; margin: 2px 0 0; }
+
+    #main { min-height: 0; padding: 10px; }
+    #cards-container { grid-template-columns: minmax(0, 1fr); }
+    .comm-title { min-width: 0; }
+    .comm-title .comm-subtitle { font-size: 13px; }
+    .comm-size { white-space: nowrap; }
+    .comm-period-label { font-size: 12px; }
+    .contributor-row { padding: 4px 0; font-size: 14px; }
+    .member-list { max-height: 180px; }
+    .member-chip { padding: 4px 9px; font-size: 13px; }
+}
+
+/* Celular apaisado: título en una fila para dejar lugar al contenido. */
+@media (pointer: coarse) and (max-height: 440px) and (min-width: 480px) {
+    #top-bar { padding: 4px 8px; }
+    #title-section h1 { font-size: 16px; }
+    #title-section .subtitle { margin: 0; }
+    #cards-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,11 +1,16 @@
 (function () {
   "use strict";
 
+  // En pantallas angostas, la barra se desliza hasta la sección actual.
+  var nav = document.getElementById("sitio-nav");
+  var current = nav.querySelector(".active");
+  nav.scrollLeft = current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+
   var REGION_COLORS = {
-    "Western Europe": "#3498db", "Latin America": "#2ecc71",
-    "North America": "#e74c3c", "Eastern Europe": "#9b59b6",
-    "Southern Europe / Classical": "#f39c12", "Other/Unknown": "#95a5a6",
-    "Scandinavia": "#00bcd4", "Asia": "#ff9800", "Middle East": "#795548",
+    "Western Europe": "#a9d3b0", "Latin America": "#9fcfd6",
+    "North America": "#edb4c6", "Eastern Europe": "#f2d98f",
+    "Southern Europe / Classical": "#e9a79c", "Other/Unknown": "#c9c5bf",
+    "Scandinavia": "#a9bfe6", "Asia": "#f3bf93", "Middle East": "#d8c3a0",
   };
 
   function esc(str) {
@@ -66,7 +71,7 @@
     Object.keys(regions).forEach(function (r) {
       var pct = regions[r] / total * 100;
       if (pct < 2) return;
-      var color = REGION_COLORS[r] || "#95a5a6";
+      var color = REGION_COLORS[r] || "#c9c5bf";
       html += '<div class="region-segment" style="width:' + pct +
         '%;background:' + color + '" data-label="' + r + ': ' + Math.round(pct) + '%"></div>';
     });
@@ -75,7 +80,7 @@
   }
 
   function buildContributors(contributors) {
-    if (!contributors.length) return '<div style="color:#556677;font-size:12px">Ninguno</div>';
+    if (!contributors.length) return '<div style="color:#6b655f;font-size:12px">Ninguno</div>';
     var html = '';
     contributors.forEach(function (c) {
       html += '<div class="contributor-row"><span>' + esc(c.name) + '</span><span class="count">' + c.count + ' citas</span></div>';
