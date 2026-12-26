@@ -801,3 +801,11 @@ a.ann-work {
   .leer-junto-nota { margin-top: 8px; }
   .leer-junto-lugar { margin-bottom: -6px; font-weight: 600; }
 }
+
+// Erratas corregidas: el original de la revista está en el globo.
+.tei-choice {
+  border-bottom: 1px dashed $burgundy;
+  cursor: help;
+
+  a & { cursor: inherit; }
+}

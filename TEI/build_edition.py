@@ -229,6 +229,34 @@ def load_works():
     return WORKS
 
 
+# --- Editorial corrections ---------------------------------------------------
+def settle_choices(body):
+    """Keep one reading per <choice>, so that titles, passages and the search
+    never print two. Errata show the correction and regularisations the original;
+    the other reading stays in @tip, for the tooltip."""
+    for el in body.iter("{*}choice"):
+        kinds = {local(child): child for child in el}
+        if "corr" in kinds:
+            keep, drop = kinds["corr"], kinds["sic"]
+            original = collapse_ws("".join(drop.itertext()))
+            tip = f"En la revista: «{original}»" if original else "Falta en la revista"
+        else:
+            keep, drop = kinds["orig"], kinds["reg"]
+            tip = collapse_ws("".join(drop.itertext()))
+        el.remove(drop)
+        el.text = keep.tail = None
+        el.set("tip", tip)
+
+
+CHOICE_TIP = re.compile(r'(<span class="tei-choice") data-balloon="([^"]*)" data-balloon-pos="up"')
+
+
+def absorb_choice_tips(tip, inner):
+    """Inside an annotated name or title there is one tooltip: the outer one."""
+    tips = [esc_attr(tip)] + [m[1] for m in CHOICE_TIP.findall(inner)]
+    return " · ".join(tips), CHOICE_TIP.sub(r"\1", inner)
+
+
 # --- TEI -> HTML -------------------------------------------------------------
 def render_children(el):
     out = []
@@ -256,8 +284,9 @@ def person_span(el, inner):
     if INDEX.has_page(fichas.PERSON, pid):
         return entity_link(el, fichas.PERSON, pid, "ann ann-person ann-linked",
                            f"{tip} · Ver ficha", inner)
+    tip, inner = absorb_choice_tips(tip, inner)
     return (
-        f'<span class="ann ann-person" data-balloon="{esc_attr(tip)}" '
+        f'<span class="ann ann-person" data-balloon="{tip}" '
         f'data-balloon-pos="up">{inner}</span>'
     )
 
@@ -266,9 +295,10 @@ def entity_link(el, kind, ident, classes, tip, inner):
     # Reading pages live at {baseurl}/ed/<slug>/, so ../../ resolves to the
     # site root regardless of baseurl (the body is inside {% raw %}).
     anchor = f' id="{el.get("mention")}"' if el.get("mention") else ""
+    tip, inner = absorb_choice_tips(tip, inner)
     return (
         f'<a class="{classes}"{anchor} href="../../{kind}/{esc_attr(ident)}/" '
-        f'data-balloon="{esc_attr(tip)}" data-balloon-pos="up">{inner}</a>'
+        f'data-balloon="{tip}" data-balloon-pos="up">{inner}</a>'
     )
 
 
@@ -553,6 +583,9 @@ def render_node(el):
         return person_span(el, inner)
     if tag == "placeName":
         return place_span(el, inner)
+    if tag == "choice":
+        return (f'<span class="tei-choice" data-balloon="{esc_attr(el.get("tip"))}" '
+                f'data-balloon-pos="up">{inner}</span>')
     if tag == "orgName":
         # No authority data for organizations: plain text.
         return inner
@@ -726,6 +759,7 @@ def main():
         if body is None:
             print(f"  WARNING: no <body> in {issue['file']}")
             continue
+        settle_choices(body)
         for i, div in enumerate([c for c in body if local(c) == "div"], start=1):
             article = {
                 "slug": f"{issue['key']}-{i:02d}",
