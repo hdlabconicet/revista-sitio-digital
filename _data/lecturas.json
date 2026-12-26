@@ -1,0 +1,1269 @@
+{
+ "issue_1-01": [
+  {
+   "id": "issue_1-02",
+   "titulo": "Escribir entre líneas, un arte olvidado",
+   "autor": "Leo Strauss y Jorge Jinkis",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Por eso Leo Strauss. Porque sólo es imposible dejar de decir.»",
+   "en_este_texto": true,
+   "comunes": "Ernest Renan, Jorge Luis Borges"
+  },
+  {
+   "id": "issue_3-01",
+   "titulo": "Localización",
+   "autor": "",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Leo Strauss, Maurice Blanchot, Friedrich Nietzsche"
+  },
+  {
+   "id": "issue_2-06",
+   "titulo": "Preferencias. Respiración artificial, de Ricardo Piglia",
+   "autor": "Jorge Jinkis",
+   "numero": "N.º 2 (1982)",
+   "comunes": "Leopoldo Lugones, Jorge Luis Borges"
+  }
+ ],
+ "issue_1-02": [
+  {
+   "id": "issue_1-01",
+   "titulo": "Entredichos",
+   "autor": "Jorge Jinkis, Eduardo Grüner y Luis Gusmán",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Por eso Leo Strauss. Porque sólo es imposible dejar de decir.»",
+   "comunes": "Ernest Renan, Jorge Luis Borges"
+  },
+  {
+   "id": "issue_3-01",
+   "titulo": "Localización",
+   "autor": "",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Aun así, la hipomanía democrática de este agosto de 1983, nos encuentra tentados de recordar, con Leo-Strauss, el arte olvidado de escribir entre líneas.»"
+  }
+ ],
+ "issue_1-03": [
+  {
+   "id": "issue_3-27",
+   "titulo": "Destiempo",
+   "autor": "Hernán Zucchi y Martín Heidegger",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Mucho más allá, hacia el hallazgo de lo que Heidegger llamaría el decir en lo dicho, ese lugar en el que el hablar queda, sí, custodiado por lo hablado pero al mismo tiempo lo excede.»",
+   "en_este_texto": true,
+   "comunes": "Platón, Aristóteles, Jesús de Nazaret"
+  },
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "François Rabelais, Ernst Curtius, Harold Bloom",
+   "mas": 12
+  },
+  {
+   "id": "issue_4-5-14",
+   "titulo": "Preferencias",
+   "autor": "Eduardo Grüner",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Søren Kierkegaard, Jacques Lacan, Mijaíl Bajtín",
+   "mas": 3
+  }
+ ],
+ "issue_1-06": [
+  {
+   "id": "issue_2-19",
+   "titulo": "Correo Perdido",
+   "autor": "",
+   "numero": "N.º 2 (1982)",
+   "nota": "Incluye una carta de Leónidas Lamborghini."
+  }
+ ],
+ "issue_1-07": [
+  {
+   "id": "issue_1-08",
+   "titulo": "Desencuadres",
+   "autor": "Pascal Bonitzer",
+   "numero": "N.º 1 (1981)",
+   "cita": "«…(respecto del efecto de máscara y la función del fuera de campo, véase el texto de P. Bonitzer en este mismo número), por su duración y por la relación con los otros planos.»",
+   "en_este_texto": true,
+   "comunes": "Sergei Eisenstein, Alfred Hitchcock, André Bazin"
+  },
+  {
+   "id": "issue_1-16",
+   "titulo": "Preferencias",
+   "autor": "Luis Chitarroni, Eduardo Grüner y Luis Gusmán",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Luis Buñuel, Orson Welles"
+  }
+ ],
+ "issue_1-08": [
+  {
+   "id": "issue_1-07",
+   "titulo": "Introducción del cine, descomposición del campo",
+   "autor": "Mario Levin",
+   "numero": "N.º 1 (1981)",
+   "cita": "«…(respecto del efecto de máscara y la función del fuera de campo, véase el texto de P. Bonitzer en este mismo número), por su duración y por la relación con los otros planos.»",
+   "comunes": "Sergei Eisenstein, Alfred Hitchcock, André Bazin"
+  },
+  {
+   "id": "issue_4-5-08",
+   "titulo": "Cine y literatura",
+   "autor": "Marguerite Duras",
+   "numero": "N.º 4-5 (1985)",
+   "cita": "«Straub, Duras, Antonioni también son pintores debido al uso de encuadres insólitos y frustrantes.»",
+   "en_este_texto": true
+  }
+ ],
+ "issue_1-09": [
+  {
+   "id": "issue_1-18",
+   "titulo": "Silvina Ocampo: la nostalgia del orden",
+   "autor": "Enrique Pezzoni",
+   "numero": "N.º 1 (1981)",
+   "nota": "Cita el estudio de Barrenechea sobre lo fantástico.",
+   "comunes": "Silvina Ocampo, Tzvetan Todorov, Roland Barthes",
+   "mas": 1
+  },
+  {
+   "id": "issue_4-5-20",
+   "titulo": "Miscelánea",
+   "autor": "Luis Chitarroni, Enrique Pezzoni, Raúl Zoppi y otros",
+   "numero": "N.º 4-5 (1985)",
+   "cita": "«Ana María Barrenechea en su artículo “Macedonio Fernández y su humorismo de la nada” despliega una medida que es nota fundamental para explicar el humor de Macedonio.»",
+   "comunes": "Roland Barthes, Jorge Luis Borges"
+  },
+  {
+   "id": "issue_2-19",
+   "titulo": "Correo Perdido",
+   "autor": "",
+   "numero": "N.º 2 (1982)",
+   "nota": "Incluye una carta de Ana María Barrenechea."
+  }
+ ],
+ "issue_1-10": [
+  {
+   "id": "issue_3-10",
+   "titulo": "La Argentina, tango-canción. Para desmontar un discurso",
+   "autor": "Jorge Jinkis",
+   "numero": "N.º 3 (1983)",
+   "nota": "Lleva un epígrafe de Gombrowicz.",
+   "comunes": "Ernesto Sabato, Sigmund Freud"
+  },
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "cita": "«¿Práctica borgiana que va desde la copia hasta las atribuciones erróneas, estética que nos recuerda a Gombrowicz por la importancia adjudicada a las partes, y a lo residual?»",
+   "comunes": "Ernesto Sabato, Sigmund Freud"
+  },
+  {
+   "id": "issue_3-16",
+   "titulo": "La Argentina como pentimento",
+   "autor": "Eduardo Grüner",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Si se trata de definir en estos términos una literatura “argentina”, ¿dónde pondríamos hoy a Borges, a Gombrowicz, a Wilcock, al mismo Macedonio?»"
+  }
+ ],
+ "issue_1-11": [
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "cita": "«Ultimos representantes, casi sin excepción fieles a esa literatura y a sí mismos: Osvaldo Lamborghini, Luis Gusmán, Ricardo Zelarrayán, Rodolfo Fogwill.»"
+  }
+ ],
+ "issue_1-12": [
+  {
+   "id": "issue_1-25",
+   "titulo": "Correo perdido",
+   "autor": "",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Macedonio Fernández, Franz Kafka"
+  },
+  {
+   "id": "issue_2-10",
+   "titulo": "El reservoir",
+   "autor": "Roberto Echavarren",
+   "numero": "N.º 2 (1982)",
+   "cita": "«…hasta disolver toda memoria— en la errancia no humana, en su espacio y su verdad (Roberto Echavarren, “El espacio de la verdad,” práctica del texto en Felisberto Hernández…»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_3-05",
+   "titulo": "Preferencias",
+   "autor": "Luis Gusmán",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Robert Musil, Franz Kafka, Jorge Luis Borges"
+  }
+ ],
+ "issue_1-13": [
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Guy de Maupassant, Honoré de Balzac, Charles Dickens",
+   "mas": 11
+  },
+  {
+   "id": "issue_3-05",
+   "titulo": "Preferencias",
+   "autor": "Luis Gusmán",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Charles-Augustin Sainte-Beuve, Fiódor Dostoyevski, Franz Kafka"
+  }
+ ],
+ "issue_1-15": [
+  {
+   "id": "issue_3-11",
+   "titulo": "La ilusion de unas islas",
+   "autor": "Néstor Perlongher",
+   "numero": "N.º 3 (1983)",
+   "cita": "«La identidad de este “nosotros” —ya que no del borgiano— es clara: es la de los firmantes del unitario Entredicho : Alcalde, Grisafi, Grüner, Gusmán, Jinkis, Savino.»"
+  }
+ ],
+ "issue_1-16": [
+  {
+   "id": "issue_1-07",
+   "titulo": "Introducción del cine, descomposición del campo",
+   "autor": "Mario Levin",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Luis Buñuel, Orson Welles"
+  },
+  {
+   "id": "issue_1-10",
+   "titulo": "Ferdydurke en español",
+   "autor": "Witold Gombrowicz y Luis Gusmán",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Virgilio Piñera"
+  },
+  {
+   "id": "issue_1-09",
+   "titulo": "La literatura fantástica. Función de los códigos socioculturales en la constitución de un género",
+   "autor": "Ana María Barrenechea",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Emir Rodríguez Monegal, Virgilio Piñera, Jorge Luis Borges"
+  }
+ ],
+ "issue_1-18": [
+  {
+   "id": "issue_1-09",
+   "titulo": "La literatura fantástica. Función de los códigos socioculturales en la constitución de un género",
+   "autor": "Ana María Barrenechea",
+   "numero": "N.º 1 (1981)",
+   "nota": "Este texto cita el estudio de Barrenechea sobre lo fantástico.",
+   "comunes": "Silvina Ocampo, Tzvetan Todorov, Roland Barthes",
+   "mas": 1
+  },
+  {
+   "id": "issue_2-19",
+   "titulo": "Correo Perdido",
+   "autor": "",
+   "numero": "N.º 2 (1982)",
+   "comunes": "Ana María Barrenechea, Sylvia Molloy"
+  },
+  {
+   "id": "issue_1-22",
+   "titulo": "Voracidad y solipsismo en la poesía de Darío",
+   "autor": "Sylvia Molloy",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Ya lo ha observado agudamente Sylvia Molloy: “El lector adulto suele aceptar la falta de límites…”»",
+   "en_este_texto": true,
+   "comunes": "Jorge Luis Borges"
+  }
+ ],
+ "issue_1-20": [
+  {
+   "id": "issue_2-13",
+   "titulo": "Intromisiones",
+   "autor": "Luis Gusmán, Alicia Gutiérrez Reto, Delia Pasini y otros",
+   "numero": "N.º 2 (1982)",
+   "cita": "«Línea que prosigue con El niño proletario de O. Lamborghini, donde la ruptura de códigos da un giro más al convertirse en escritura de escritura reproduciendo hasta la…»"
+  },
+  {
+   "id": "issue_3-20",
+   "titulo": "Intromisiones",
+   "autor": "Luis Gusmán, Norma Gentili, Liliana Heer y otros",
+   "numero": "N.º 3 (1983)",
+   "cita": "«…desde la década de 1970 la situaría junto a ciertas experiencias coétaneas (O. Lamborghini, Germán L. García, Piglia, Laiseca), cuyas relaciones omitimos referir aquí.»"
+  },
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "cita": "«Ultimos representantes, casi sin excepción fieles a esa literatura y a sí mismos: Osvaldo Lamborghini, Luis Gusmán, Ricardo Zelarrayán, Rodolfo Fogwill.»"
+  }
+ ],
+ "issue_1-21": [
+  {
+   "id": "issue_1-25",
+   "titulo": "Correo perdido",
+   "autor": "",
+   "numero": "N.º 1 (1981)",
+   "nota": "Incluye una carta de Perlongher."
+  },
+  {
+   "id": "issue_3-12",
+   "titulo": "A la tibia musa, de un vate desencantado",
+   "autor": "Jorge Jinkis",
+   "numero": "N.º 3 (1983)",
+   "cita": "«La ironía que marca a un enunciado, Perlongher, divide entre el autor, el firmante, y la enunciación de ese enunciado.»"
+  },
+  {
+   "id": "issue_3-13",
+   "titulo": "Ilusiones de isleño",
+   "autor": "Ramón Alcalde",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Todo el “Entredicho” (aunque con palmaria ineficacia, puesto que un lector como Perlongher pudo leerlo al revés) plantea exactamente lo contrario.»"
+  }
+ ],
+ "issue_1-22": [
+  {
+   "id": "issue_4-5-20",
+   "titulo": "Miscelánea",
+   "autor": "Luis Chitarroni, Enrique Pezzoni, Raúl Zoppi y otros",
+   "numero": "N.º 4-5 (1985)",
+   "cita": "«Sylvia Molloy observó en Darío la relación entre el blanco y el cuerpo de la mujer.»",
+   "comunes": "Rubén Darío, José Lezama Lima, Octavio Paz",
+   "mas": 2
+  },
+  {
+   "id": "issue_2-13",
+   "titulo": "Intromisiones",
+   "autor": "Luis Gusmán, Alicia Gutiérrez Reto, Delia Pasini y otros",
+   "numero": "N.º 2 (1982)",
+   "nota": "Incluye una reseña de En breve cárcel, de Sylvia Molloy.",
+   "comunes": "Octavio Paz"
+  },
+  {
+   "id": "issue_1-18",
+   "titulo": "Silvina Ocampo: la nostalgia del orden",
+   "autor": "Enrique Pezzoni",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Ya lo ha observado agudamente Sylvia Molloy: “El lector adulto suele aceptar la falta de límites…”»",
+   "comunes": "Jorge Luis Borges"
+  }
+ ],
+ "issue_1-23": [
+  {
+   "id": "issue_1-01",
+   "titulo": "Entredichos",
+   "autor": "Jorge Jinkis, Eduardo Grüner y Luis Gusmán",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Ezra Pound, Stéphane Mallarmé, Samuel Beckett",
+   "mas": 1
+  },
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Walter Benjamin, Friedrich Hölderlin, Miguel de Cervantes",
+   "mas": 6
+  },
+  {
+   "id": "issue_3-16",
+   "titulo": "La Argentina como pentimento",
+   "autor": "Eduardo Grüner",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Johann Gottfried Herder, Walter Benjamin, George Steiner",
+   "mas": 4
+  }
+ ],
+ "issue_1-24": [
+  {
+   "id": "issue_2-18",
+   "titulo": "Destiempo",
+   "autor": "Leonora Carrington",
+   "numero": "N.º 2 (1982)",
+   "comunes": "Francisco Franco"
+  }
+ ],
+ "issue_1-25": [
+  {
+   "id": "issue_3-11",
+   "titulo": "La ilusion de unas islas",
+   "autor": "Néstor Perlongher",
+   "numero": "N.º 3 (1983)",
+   "nota": "Este texto incluye una carta de Perlongher.",
+   "comunes": "Ramón Alcalde, Jorge Jinkis"
+  },
+  {
+   "id": "issue_1-12",
+   "titulo": "La risa del tiempo",
+   "autor": "Luis Thonis",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Macedonio Fernández, Franz Kafka"
+  },
+  {
+   "id": "issue_1-21",
+   "titulo": "Poesía",
+   "autor": "Néstor Perlongher",
+   "numero": "N.º 1 (1981)",
+   "nota": "Este texto incluye una carta de Perlongher."
+  }
+ ],
+ "issue_2-01": [
+  {
+   "id": "issue_3-13",
+   "titulo": "Ilusiones de isleño",
+   "autor": "Ramón Alcalde",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Mario Benjamín Menéndez, Nicanor Costa Méndez, José Alfredo Martínez de Hoz",
+   "mas": 5
+  },
+  {
+   "id": "issue_3-10",
+   "titulo": "La Argentina, tango-canción. Para desmontar un discurso",
+   "autor": "Jorge Jinkis",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Enrique Santos Discépolo, Alfredo Palacios, Juan Domingo Perón",
+   "mas": 1
+  },
+  {
+   "id": "issue_4-5-01",
+   "titulo": "Entredichos",
+   "autor": "Ramón Alcalde, Eduardo Grüner, Luis Gusmán y Jorge Jinkis",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Alfredo Palacios, Juan Domingo Perón, Ezequiel Martínez Estrada",
+   "mas": 2
+  }
+ ],
+ "issue_2-06": [
+  {
+   "id": "issue_3-20",
+   "titulo": "Intromisiones",
+   "autor": "Luis Gusmán, Norma Gentili, Liliana Heer y otros",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Roberto Arlt, Leopoldo Lugones, Ricardo Piglia",
+   "mas": 1
+  },
+  {
+   "id": "issue_4-5-01",
+   "titulo": "Entredichos",
+   "autor": "Ramón Alcalde, Eduardo Grüner, Luis Gusmán y Jorge Jinkis",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Roberto Arlt, Leopoldo Lugones, Jorge Luis Borges"
+  },
+  {
+   "id": "issue_2-13",
+   "titulo": "Intromisiones",
+   "autor": "Luis Gusmán, Alicia Gutiérrez Reto, Delia Pasini y otros",
+   "numero": "N.º 2 (1982)",
+   "comunes": "Roberto Arlt, Ricardo Piglia"
+  }
+ ],
+ "issue_2-07": [
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Carl Gustav Jung, Oscar Wilde, Arthur Rimbaud",
+   "mas": 8
+  },
+  {
+   "id": "issue_1-12",
+   "titulo": "La risa del tiempo",
+   "autor": "Luis Thonis",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Marcel Proust, Paul Valéry, Sigmund Freud",
+   "mas": 1
+  },
+  {
+   "id": "issue_1-01",
+   "titulo": "Entredichos",
+   "autor": "Jorge Jinkis, Eduardo Grüner y Luis Gusmán",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Stéphane Mallarmé, Paul Valéry, Franz Kafka"
+  }
+ ],
+ "issue_2-08": [
+  {
+   "id": "issue_3-11",
+   "titulo": "La ilusion de unas islas",
+   "autor": "Néstor Perlongher",
+   "numero": "N.º 3 (1983)",
+   "cita": "«La identidad de este “nosotros” —ya que no del borgiano— es clara: es la de los firmantes del unitario Entredicho : Alcalde, Grisafi, Grüner, Gusmán, Jinkis, Savino.»"
+  }
+ ],
+ "issue_2-10": [
+  {
+   "id": "issue_1-12",
+   "titulo": "La risa del tiempo",
+   "autor": "Luis Thonis",
+   "numero": "N.º 1 (1981)",
+   "cita": "«…hasta disolver toda memoria— en la errancia no humana, en su espacio y su verdad (Roberto Echavarren, “El espacio de la verdad,” práctica del texto en Felisberto Hernández…»"
+  }
+ ],
+ "issue_2-12": [
+  {
+   "id": "issue_3-13",
+   "titulo": "Ilusiones de isleño",
+   "autor": "Ramón Alcalde",
+   "numero": "N.º 3 (1983)",
+   "comunes": "José Hernández, Domingo Faustino Sarmiento"
+  }
+ ],
+ "issue_2-13": [
+  {
+   "id": "issue_1-22",
+   "titulo": "Voracidad y solipsismo en la poesía de Darío",
+   "autor": "Sylvia Molloy",
+   "numero": "N.º 1 (1981)",
+   "nota": "Este texto incluye una reseña de En breve cárcel, de Sylvia Molloy.",
+   "comunes": "Octavio Paz"
+  },
+  {
+   "id": "issue_1-20",
+   "titulo": "Sonia (o el final)",
+   "autor": "Osvaldo Lamborghini",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Línea que prosigue con El niño proletario de O. Lamborghini, donde la ruptura de códigos da un giro más al convertirse en escritura de escritura reproduciendo hasta la…»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_3-25",
+   "titulo": "Interior de río",
+   "autor": "Noemí Ulla",
+   "numero": "N.º 3 (1983)",
+   "nota": "Este texto incluye una reseña de Urdimbre, de Noemí Ulla."
+  }
+ ],
+ "issue_2-14": [
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "cita": "«Ultimos representantes, casi sin excepción fieles a esa literatura y a sí mismos: Osvaldo Lamborghini, Luis Gusmán, Ricardo Zelarrayán, Rodolfo Fogwill.»"
+  }
+ ],
+ "issue_2-18": [
+  {
+   "id": "issue_3-13",
+   "titulo": "Ilusiones de isleño",
+   "autor": "Ramón Alcalde",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Francisco Franco, Blaise Pascal"
+  },
+  {
+   "id": "issue_1-24",
+   "titulo": "Abajo",
+   "autor": "Leonora Carrington y Jorge Jinkis",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Francisco Franco"
+  },
+  {
+   "id": "issue_1-03",
+   "titulo": "El festín de la letra. A la manera de Rabelais",
+   "autor": "Eduardo Grüner",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Blaise Pascal, Jesús de Nazaret"
+  }
+ ],
+ "issue_2-19": [
+  {
+   "id": "issue_1-18",
+   "titulo": "Silvina Ocampo: la nostalgia del orden",
+   "autor": "Enrique Pezzoni",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Ana María Barrenechea, Sylvia Molloy"
+  },
+  {
+   "id": "issue_1-06",
+   "titulo": "Poesía",
+   "autor": "Leónidas Lamborghini",
+   "numero": "N.º 1 (1981)",
+   "nota": "Este texto incluye una carta de Leónidas Lamborghini."
+  },
+  {
+   "id": "issue_1-09",
+   "titulo": "La literatura fantástica. Función de los códigos socioculturales en la constitución de un género",
+   "autor": "Ana María Barrenechea",
+   "numero": "N.º 1 (1981)",
+   "nota": "Este texto incluye una carta de Ana María Barrenechea."
+  }
+ ],
+ "issue_3-01": [
+  {
+   "id": "issue_1-02",
+   "titulo": "Escribir entre líneas, un arte olvidado",
+   "autor": "Leo Strauss y Jorge Jinkis",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Aun así, la hipomanía democrática de este agosto de 1983, nos encuentra tentados de recordar, con Leo-Strauss, el arte olvidado de escribir entre líneas.»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_3-04",
+   "titulo": "Cantos de desamor",
+   "autor": "Roberto Raschella",
+   "numero": "N.º 3 (1983)",
+   "cita": "«…exóticos (Walser), o sin necesitar que esté dicho que “hay” que leerlos, como Raschella, o leer cuasi inéditos (hay varios en este número), sin reducir su valor por…»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_3-14",
+   "titulo": "El exilado",
+   "autor": "J.R. Wilcock",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Insistimos en la lectura porque nos ha enseñado a sustraer un texto, en este caso Wilcock, del circuito al que una política cultural parecía destinarlo, permitiendo…»",
+   "en_este_texto": true
+  }
+ ],
+ "issue_3-03": [
+  {
+   "id": "issue_3-14",
+   "titulo": "El exilado",
+   "autor": "J.R. Wilcock",
+   "numero": "N.º 3 (1983)",
+   "cita": "«A la espera de lecturas que encuentren en los cuentos aviesamente alegóricos de Wilcock un motivo para condenarlo y condenarme, continúo.»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_1-18",
+   "titulo": "Silvina Ocampo: la nostalgia del orden",
+   "autor": "Enrique Pezzoni",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Henry James, Jorge Luis Borges"
+  },
+  {
+   "id": "issue_1-12",
+   "titulo": "La risa del tiempo",
+   "autor": "Luis Thonis",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Jonathan Swift, Marcel Proust, Paul Valéry",
+   "mas": 2
+  }
+ ],
+ "issue_3-04": [
+  {
+   "id": "issue_3-01",
+   "titulo": "Localización",
+   "autor": "",
+   "numero": "N.º 3 (1983)",
+   "cita": "«…exóticos (Walser), o sin necesitar que esté dicho que “hay” que leerlos, como Raschella, o leer cuasi inéditos (hay varios en este número), sin reducir su valor por…»"
+  },
+  {
+   "id": "issue_3-13",
+   "titulo": "Ilusiones de isleño",
+   "autor": "Ramón Alcalde",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Algo parecido, creo, sintió Raúl Gustavo Aguirre ya en 1979, cuando, en el “Prólogo” a Malditos los gallos, de Raschella, escribía:»"
+  }
+ ],
+ "issue_3-05": [
+  {
+   "id": "issue_3-01",
+   "titulo": "Localización",
+   "autor": "",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Robert Walser"
+  },
+  {
+   "id": "issue_1-12",
+   "titulo": "La risa del tiempo",
+   "autor": "Luis Thonis",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Robert Musil, Franz Kafka, Jorge Luis Borges"
+  },
+  {
+   "id": "issue_3-20",
+   "titulo": "Intromisiones",
+   "autor": "Luis Gusmán, Norma Gentili, Liliana Heer y otros",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Lev Tolstói, Fiódor Dostoyevski, Franz Kafka",
+   "mas": 1
+  }
+ ],
+ "issue_3-10": [
+  {
+   "id": "issue_1-10",
+   "titulo": "Ferdydurke en español",
+   "autor": "Witold Gombrowicz y Luis Gusmán",
+   "numero": "N.º 1 (1981)",
+   "nota": "Este texto lleva un epígrafe de Gombrowicz.",
+   "comunes": "Ernesto Sabato, Sigmund Freud"
+  },
+  {
+   "id": "issue_3-27",
+   "titulo": "Destiempo",
+   "autor": "Hernán Zucchi y Martín Heidegger",
+   "numero": "N.º 3 (1983)",
+   "cita": "«No consideraremos el tópico literario del escritor exiliado de la lengua, ese extranjero del que Hölderlin, Heidegger o Blanchot nos anotician.»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_4-5-01",
+   "titulo": "Entredichos",
+   "autor": "Ramón Alcalde, Eduardo Grüner, Luis Gusmán y Jorge Jinkis",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Arturo Frondizi, Héctor Murena, Juan José Sebreli",
+   "mas": 7
+  }
+ ],
+ "issue_3-11": [
+  {
+   "id": "issue_1-25",
+   "titulo": "Correo perdido",
+   "autor": "",
+   "numero": "N.º 1 (1981)",
+   "nota": "Incluye una carta de Perlongher.",
+   "comunes": "Ramón Alcalde, Jorge Jinkis"
+  },
+  {
+   "id": "issue_3-13",
+   "titulo": "Ilusiones de isleño",
+   "autor": "Ramón Alcalde",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Todo el “Entredicho” (aunque con palmaria ineficacia, puesto que un lector como Perlongher pudo leerlo al revés) plantea exactamente lo contrario.»",
+   "comunes": "Hugo Savino, Alfonsina Storni, Osvaldo Rossler"
+  },
+  {
+   "id": "issue_3-12",
+   "titulo": "A la tibia musa, de un vate desencantado",
+   "autor": "Jorge Jinkis",
+   "numero": "N.º 3 (1983)",
+   "cita": "«La ironía que marca a un enunciado, Perlongher, divide entre el autor, el firmante, y la enunciación de ese enunciado.»",
+   "comunes": "Alfonsina Storni"
+  }
+ ],
+ "issue_3-12": [
+  {
+   "id": "issue_3-11",
+   "titulo": "La ilusion de unas islas",
+   "autor": "Néstor Perlongher",
+   "numero": "N.º 3 (1983)",
+   "cita": "«La ironía que marca a un enunciado, Perlongher, divide entre el autor, el firmante, y la enunciación de ese enunciado.»",
+   "en_este_texto": true,
+   "comunes": "Alfonsina Storni"
+  },
+  {
+   "id": "issue_1-21",
+   "titulo": "Poesía",
+   "autor": "Néstor Perlongher",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Perlongher se protege, podríamos decir que arriesga protegerse, y nos advierte: “Nuestra crítica no será literaria”.»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_3-24",
+   "titulo": "daisy",
+   "autor": "Néstor Perlongher",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Un “nosotros”, dice Perlongher, está encerrado en las fronteras de un patriotismo ilusionado.»",
+   "en_este_texto": true
+  }
+ ],
+ "issue_3-13": [
+  {
+   "id": "issue_3-11",
+   "titulo": "La ilusion de unas islas",
+   "autor": "Néstor Perlongher",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Todo el “Entredicho” (aunque con palmaria ineficacia, puesto que un lector como Perlongher pudo leerlo al revés) plantea exactamente lo contrario.»",
+   "en_este_texto": true,
+   "comunes": "Hugo Savino, Alfonsina Storni, Osvaldo Rossler"
+  },
+  {
+   "id": "issue_3-27",
+   "titulo": "Destiempo",
+   "autor": "Hernán Zucchi y Martín Heidegger",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Y aquí percibo el más dolorido de los reproches, por no expresado (das Ungesagte), lo “no-dicho” o lo “sin-decir”, (ya que en este número convivimos con Heidegger).»",
+   "en_este_texto": true,
+   "comunes": "Aristóteles, Friedrich Nietzsche"
+  },
+  {
+   "id": "issue_1-21",
+   "titulo": "Poesía",
+   "autor": "Néstor Perlongher",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Inmediatas (los dos primeros números de SITIO); cercanas (la década, alboral o inaugural, para Perlongher, del Fiord); míticas (la trajinada Alfonsina).»",
+   "en_este_texto": true
+  }
+ ],
+ "issue_3-14": [
+  {
+   "id": "issue_3-01",
+   "titulo": "Localización",
+   "autor": "",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Insistimos en la lectura porque nos ha enseñado a sustraer un texto, en este caso Wilcock, del circuito al que una política cultural parecía destinarlo, permitiendo…»"
+  },
+  {
+   "id": "issue_3-03",
+   "titulo": "La nieve y su reflejo: Un negativo del mundo Notas desde (hacia) El caos",
+   "autor": "Luis Chitarroni",
+   "numero": "N.º 3 (1983)",
+   "cita": "«A la espera de lecturas que encuentren en los cuentos aviesamente alegóricos de Wilcock un motivo para condenarlo y condenarme, continúo.»"
+  },
+  {
+   "id": "issue_3-16",
+   "titulo": "La Argentina como pentimento",
+   "autor": "Eduardo Grüner",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Si se trata de definir en estos términos una literatura “argentina”, ¿dónde pondríamos hoy a Borges, a Gombrowicz, a Wilcock, al mismo Macedonio?»"
+  }
+ ],
+ "issue_3-15": [
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "George Gordon Byron, José Mármol, Homero",
+   "mas": 6
+  },
+  {
+   "id": "issue_1-18",
+   "titulo": "Silvina Ocampo: la nostalgia del orden",
+   "autor": "Enrique Pezzoni",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Michel Foucault, Roland Barthes, Jorge Luis Borges"
+  }
+ ],
+ "issue_3-16": [
+  {
+   "id": "issue_1-10",
+   "titulo": "Ferdydurke en español",
+   "autor": "Witold Gombrowicz y Luis Gusmán",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Si se trata de definir en estos términos una literatura “argentina”, ¿dónde pondríamos hoy a Borges, a Gombrowicz, a Wilcock, al mismo Macedonio?»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Gilbert Keith Chesterton, Thomas De Quincey, William Henry Hudson",
+   "mas": 24
+  }
+ ],
+ "issue_3-17": [
+  {
+   "id": "issue_3-01",
+   "titulo": "Localización",
+   "autor": "",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Así, la deslumbrante escritura de Rosa Chacel nos dice que hay, todavía, un humanismo lúcido que nada tiene que ver con el universalismo abstracto y decadente que solemos…»"
+  }
+ ],
+ "issue_3-20": [
+  {
+   "id": "issue_1-20",
+   "titulo": "Sonia (o el final)",
+   "autor": "Osvaldo Lamborghini",
+   "numero": "N.º 1 (1981)",
+   "cita": "«…desde la década de 1970 la situaría junto a ciertas experiencias coétaneas (O. Lamborghini, Germán L. García, Piglia, Laiseca), cuyas relaciones omitimos referir aquí.»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_3-14",
+   "titulo": "El exilado",
+   "autor": "J.R. Wilcock",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Tanto en El caos como en el personaje de Wilcock pervive un estado, un aire que Gusmán aprovecha: la condición de extranjería.»",
+   "en_este_texto": true
+  }
+ ],
+ "issue_3-22": [
+  {
+   "id": "issue_1-09",
+   "titulo": "La literatura fantástica. Función de los códigos socioculturales en la constitución de un género",
+   "autor": "Ana María Barrenechea",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Théophile Gautier, Roland Barthes"
+  },
+  {
+   "id": "issue_4-5-14",
+   "titulo": "Preferencias",
+   "autor": "Eduardo Grüner",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Gustave Flaubert, Charles Baudelaire, Jean-Paul Sartre"
+  },
+  {
+   "id": "issue_2-07",
+   "titulo": "JOYCEANAS",
+   "autor": "James Joyce, Jorge Luis Borges, Enrique Pezzoni y otros",
+   "numero": "N.º 2 (1982)",
+   "comunes": "Oscar Wilde, Charles Baudelaire"
+  }
+ ],
+ "issue_3-24": [
+  {
+   "id": "issue_1-25",
+   "titulo": "Correo perdido",
+   "autor": "",
+   "numero": "N.º 1 (1981)",
+   "nota": "Incluye una carta de Perlongher."
+  },
+  {
+   "id": "issue_3-12",
+   "titulo": "A la tibia musa, de un vate desencantado",
+   "autor": "Jorge Jinkis",
+   "numero": "N.º 3 (1983)",
+   "cita": "«La ironía que marca a un enunciado, Perlongher, divide entre el autor, el firmante, y la enunciación de ese enunciado.»"
+  },
+  {
+   "id": "issue_3-13",
+   "titulo": "Ilusiones de isleño",
+   "autor": "Ramón Alcalde",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Todo el “Entredicho” (aunque con palmaria ineficacia, puesto que un lector como Perlongher pudo leerlo al revés) plantea exactamente lo contrario.»"
+  }
+ ],
+ "issue_3-25": [
+  {
+   "id": "issue_2-13",
+   "titulo": "Intromisiones",
+   "autor": "Luis Gusmán, Alicia Gutiérrez Reto, Delia Pasini y otros",
+   "numero": "N.º 2 (1982)",
+   "nota": "Incluye una reseña de Urdimbre, de Noemí Ulla."
+  }
+ ],
+ "issue_3-26": [
+  {
+   "id": "issue_3-11",
+   "titulo": "La ilusion de unas islas",
+   "autor": "Néstor Perlongher",
+   "numero": "N.º 3 (1983)",
+   "cita": "«La identidad de este “nosotros” —ya que no del borgiano— es clara: es la de los firmantes del unitario Entredicho : Alcalde, Grisafi, Grüner, Gusmán, Jinkis, Savino.»"
+  }
+ ],
+ "issue_3-27": [
+  {
+   "id": "issue_1-03",
+   "titulo": "El festín de la letra. A la manera de Rabelais",
+   "autor": "Eduardo Grüner",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Mucho más allá, hacia el hallazgo de lo que Heidegger llamaría el decir en lo dicho, ese lugar en el que el hablar queda, sí, custodiado por lo hablado pero al mismo tiempo lo excede.»",
+   "comunes": "Platón, Aristóteles, Jesús de Nazaret"
+  },
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "cita": "«En El juego metafísico hay un transporte masivo de los clisés de Heidegger: “Así estamos involucrados, incluidos en la interrogación, ¿qué es el ser?»",
+   "comunes": "Zaratustra, Platón, Friedrich Nietzsche"
+  },
+  {
+   "id": "issue_3-13",
+   "titulo": "Ilusiones de isleño",
+   "autor": "Ramón Alcalde",
+   "numero": "N.º 3 (1983)",
+   "cita": "«Y aquí percibo el más dolorido de los reproches, por no expresado (das Ungesagte), lo “no-dicho” o lo “sin-decir”, (ya que en este número convivimos con Heidegger).»",
+   "comunes": "Aristóteles, Friedrich Nietzsche"
+  }
+ ],
+ "issue_4-5-01": [
+  {
+   "id": "issue_3-10",
+   "titulo": "La Argentina, tango-canción. Para desmontar un discurso",
+   "autor": "Jorge Jinkis",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Arturo Frondizi, Héctor Murena, Juan José Sebreli",
+   "mas": 7
+  },
+  {
+   "id": "issue_2-06",
+   "titulo": "Preferencias. Respiración artificial, de Ricardo Piglia",
+   "autor": "Jorge Jinkis",
+   "numero": "N.º 2 (1982)",
+   "comunes": "Roberto Arlt, Leopoldo Lugones, Jorge Luis Borges"
+  },
+  {
+   "id": "issue_3-16",
+   "titulo": "La Argentina como pentimento",
+   "autor": "Eduardo Grüner",
+   "numero": "N.º 3 (1983)",
+   "comunes": "José Luis Romero, Juan Bautista Alberdi, Bernardo Canal Feijóo",
+   "mas": 10
+  }
+ ],
+ "issue_4-5-02": [
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "cita": "«Ultimos representantes, casi sin excepción fieles a esa literatura y a sí mismos: Osvaldo Lamborghini, Luis Gusmán, Ricardo Zelarrayán, Rodolfo Fogwill.»"
+  }
+ ],
+ "issue_4-5-04": [
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "cita": "«Ultimos representantes, casi sin excepción fieles a esa literatura y a sí mismos: Osvaldo Lamborghini, Luis Gusmán, Ricardo Zelarrayán, Rodolfo Fogwill.»"
+  }
+ ],
+ "issue_4-5-05": [
+  {
+   "id": "issue_2-13",
+   "titulo": "Intromisiones",
+   "autor": "Luis Gusmán, Alicia Gutiérrez Reto, Delia Pasini y otros",
+   "numero": "N.º 2 (1982)",
+   "cita": "«Línea que prosigue con El niño proletario de O. Lamborghini, donde la ruptura de códigos da un giro más al convertirse en escritura de escritura reproduciendo hasta la…»"
+  },
+  {
+   "id": "issue_3-20",
+   "titulo": "Intromisiones",
+   "autor": "Luis Gusmán, Norma Gentili, Liliana Heer y otros",
+   "numero": "N.º 3 (1983)",
+   "cita": "«…desde la década de 1970 la situaría junto a ciertas experiencias coétaneas (O. Lamborghini, Germán L. García, Piglia, Laiseca), cuyas relaciones omitimos referir aquí.»"
+  },
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "cita": "«Ultimos representantes, casi sin excepción fieles a esa literatura y a sí mismos: Osvaldo Lamborghini, Luis Gusmán, Ricardo Zelarrayán, Rodolfo Fogwill.»"
+  }
+ ],
+ "issue_4-5-08": [
+  {
+   "id": "issue_1-08",
+   "titulo": "Desencuadres",
+   "autor": "Pascal Bonitzer",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Straub, Duras, Antonioni también son pintores debido al uso de encuadres insólitos y frustrantes.»"
+  }
+ ],
+ "issue_4-5-09": [
+  {
+   "id": "issue_3-14",
+   "titulo": "El exilado",
+   "autor": "J.R. Wilcock",
+   "numero": "N.º 3 (1983)",
+   "cita": "«…la vivacidad de sus historias a otra lengua (que le pertenecía por herencia), Wilcock escribió La sinagoga degli iconoclasti.»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_3-27",
+   "titulo": "Destiempo",
+   "autor": "Hernán Zucchi y Martín Heidegger",
+   "numero": "N.º 3 (1983)",
+   "cita": "«…han ensayado, y que, aislados de sus contextos, suenan como disonancias alarmantes: Heidegger, Sartre, Lévi-Strauss plagian remotas articulaciones sintácticas, conclusiones…»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_4-5-13",
+   "titulo": "Traducción",
+   "autor": "Santiago Bullrich",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Lewis Carroll, William Shakespeare"
+  }
+ ],
+ "issue_4-5-11": [
+  {
+   "id": "issue_1-10",
+   "titulo": "Ferdydurke en español",
+   "autor": "Witold Gombrowicz y Luis Gusmán",
+   "numero": "N.º 1 (1981)",
+   "cita": "«¿Práctica borgiana que va desde la copia hasta las atribuciones erróneas, estética que nos recuerda a Gombrowicz por la importancia adjudicada a las partes, y a lo residual?»",
+   "en_este_texto": true,
+   "comunes": "Ernesto Sabato, Sigmund Freud"
+  },
+  {
+   "id": "issue_3-27",
+   "titulo": "Destiempo",
+   "autor": "Hernán Zucchi y Martín Heidegger",
+   "numero": "N.º 3 (1983)",
+   "cita": "«En El juego metafísico hay un transporte masivo de los clisés de Heidegger: “Así estamos involucrados, incluidos en la interrogación, ¿qué es el ser?»",
+   "en_este_texto": true,
+   "comunes": "Zaratustra, Platón, Friedrich Nietzsche"
+  },
+  {
+   "id": "issue_1-11",
+   "titulo": "Salvar la ropa",
+   "autor": "Ricardo Zelarayán",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Ultimos representantes, casi sin excepción fieles a esa literatura y a sí mismos: Osvaldo Lamborghini, Luis Gusmán, Ricardo Zelarrayán, Rodolfo Fogwill.»",
+   "en_este_texto": true
+  }
+ ],
+ "issue_4-5-13": [
+  {
+   "id": "issue_4-5-09",
+   "titulo": "Intromisiones",
+   "autor": "Jorge J. Monteleone, Luis Chitarroni y Daniel Link",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Lewis Carroll, William Shakespeare"
+  },
+  {
+   "id": "issue_1-01",
+   "titulo": "Entredichos",
+   "autor": "Jorge Jinkis, Eduardo Grüner y Luis Gusmán",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Samuel Beckett, James Joyce"
+  },
+  {
+   "id": "issue_3-20",
+   "titulo": "Intromisiones",
+   "autor": "Luis Gusmán, Norma Gentili, Liliana Heer y otros",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Herman Melville, Samuel Beckett, James Joyce"
+  }
+ ],
+ "issue_4-5-14": [
+  {
+   "id": "issue_4-5-11",
+   "titulo": "EL ENSAYO QUE VENDRA",
+   "autor": "Eduardo Grüner, Luis Gusmán, Ramón Alcalde y otros",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Jean Genet, Georg Wilhelm Friedrich Hegel, Antonio Gramsci",
+   "mas": 11
+  },
+  {
+   "id": "issue_3-16",
+   "titulo": "La Argentina como pentimento",
+   "autor": "Eduardo Grüner",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Georg Wilhelm Friedrich Hegel, Søren Kierkegaard, William Faulkner",
+   "mas": 5
+  },
+  {
+   "id": "issue_1-03",
+   "titulo": "El festín de la letra. A la manera de Rabelais",
+   "autor": "Eduardo Grüner",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Søren Kierkegaard, Jacques Lacan, Mijaíl Bajtín",
+   "mas": 3
+  }
+ ],
+ "issue_4-5-20": [
+  {
+   "id": "issue_1-22",
+   "titulo": "Voracidad y solipsismo en la poesía de Darío",
+   "autor": "Sylvia Molloy",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Sylvia Molloy observó en Darío la relación entre el blanco y el cuerpo de la mujer.»",
+   "en_este_texto": true,
+   "comunes": "Rubén Darío, José Lezama Lima, Octavio Paz",
+   "mas": 2
+  },
+  {
+   "id": "issue_1-09",
+   "titulo": "La literatura fantástica. Función de los códigos socioculturales en la constitución de un género",
+   "autor": "Ana María Barrenechea",
+   "numero": "N.º 1 (1981)",
+   "cita": "«Ana María Barrenechea en su artículo “Macedonio Fernández y su humorismo de la nada” despliega una medida que es nota fundamental para explicar el humor de Macedonio.»",
+   "en_este_texto": true,
+   "comunes": "Roland Barthes, Jorge Luis Borges"
+  },
+  {
+   "id": "issue_1-18",
+   "titulo": "Silvina Ocampo: la nostalgia del orden",
+   "autor": "Enrique Pezzoni",
+   "numero": "N.º 1 (1981)",
+   "comunes": "Ana María Barrenechea, Sylvia Molloy, Roland Barthes",
+   "mas": 2
+  }
+ ],
+ "issue_6-01": [
+  {
+   "id": "issue_6-03",
+   "titulo": "Los textos",
+   "autor": "Juan O. Gauna y Jorge Bacqué",
+   "numero": "N.º 6 (1987)",
+   "cita": "«El dictamen del abogado Gauna lo incluimos: a) para contraste; b) para oprobio; c) como una confirmación más de que “el hombre es el estilo\".»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_6-02",
+   "titulo": "Crimen y perdón",
+   "autor": "Ramón Alcalde",
+   "numero": "N.º 6 (1987)",
+   "comunes": "Juan Octavio Gauna, Jorge Antonio Bergés, Jorge Antonio Bacqué",
+   "mas": 1
+  },
+  {
+   "id": "issue_3-01",
+   "titulo": "Localización",
+   "autor": "",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Maurice Blanchot, Friedrich Nietzsche"
+  }
+ ],
+ "issue_6-02": [
+  {
+   "id": "issue_6-03",
+   "titulo": "Los textos",
+   "autor": "Juan O. Gauna y Jorge Bacqué",
+   "numero": "N.º 6 (1987)",
+   "cita": "«(La expresión más servil de esta tesis se encuentra en el apartado IV del dictamen de Yuyo, que es quien más necesita convencerse a sí mismo.)»",
+   "en_este_texto": true
+  },
+  {
+   "id": "issue_6-01",
+   "titulo": "Entredichos",
+   "autor": "Ramón Alcalde, Eduardo Grüner, Luis Gusmán, Jorge Jinkis, Mario Levin",
+   "numero": "N.º 6 (1987)",
+   "comunes": "Juan Octavio Gauna, Jorge Antonio Bergés, Jorge Antonio Bacqué",
+   "mas": 1
+  },
+  {
+   "id": "issue_3-13",
+   "titulo": "Ilusiones de isleño",
+   "autor": "Ramón Alcalde",
+   "numero": "N.º 3 (1983)",
+   "comunes": "Basilio Lami Dozo, Jorge Isaac Anaya, Leopoldo Fortunato Galtieri"
+  }
+ ],
+ "issue_6-03": [
+  {
+   "id": "issue_6-01",
+   "titulo": "Entredichos",
+   "autor": "Ramón Alcalde, Eduardo Grüner, Luis Gusmán, Jorge Jinkis, Mario Levin",
+   "numero": "N.º 6 (1987)",
+   "cita": "«El dictamen del abogado Gauna lo incluimos: a) para contraste; b) para oprobio; c) como una confirmación más de que “el hombre es el estilo\".»"
+  },
+  {
+   "id": "issue_6-02",
+   "titulo": "Crimen y perdón",
+   "autor": "Ramón Alcalde",
+   "numero": "N.º 6 (1987)",
+   "cita": "«(La expresión más servil de esta tesis se encuentra en el apartado IV del dictamen de Yuyo, que es quien más necesita convencerse a sí mismo.)»"
+  }
+ ],
+ "issue_6-04": [
+  {
+   "id": "issue_6-05",
+   "titulo": "La Ley de obediencia debida no es “reserva textual”",
+   "autor": "Luis Gusmán",
+   "numero": "N.º 6 (1987)",
+   "comunes": "Horacio Luis González, Raúl Alfonsín"
+  }
+ ],
+ "issue_6-05": [
+  {
+   "id": "issue_4-5-14",
+   "titulo": "Preferencias",
+   "autor": "Eduardo Grüner",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Antonio Gramsci, Karl Marx, David Viñas",
+   "mas": 1
+  },
+  {
+   "id": "issue_4-5-01",
+   "titulo": "Entredichos",
+   "autor": "Ramón Alcalde, Eduardo Grüner, Luis Gusmán y Jorge Jinkis",
+   "numero": "N.º 4-5 (1985)",
+   "comunes": "Julia Kristeva, Juan Domingo Perón, Raúl Alfonsín",
+   "mas": 1
+  },
+  {
+   "id": "issue_6-04",
+   "titulo": "Inventar lo posible",
+   "autor": "Jorge Jinkis",
+   "numero": "N.º 6 (1987)",
+   "comunes": "Horacio Luis González, Raúl Alfonsín"
+  }
+ ]
+}

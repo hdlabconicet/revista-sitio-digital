@@ -1,0 +1,19 @@
+{% assign lecturas = site.data.lecturas[include.id] %}
+{% if lecturas %}
+    <section class="container mx-auto px-2 leer-junto" id="leer-junto" aria-labelledby="leer-junto-titulo">
+      <h2 id="leer-junto-titulo">Leer junto a…</h2>
+      <p>Textos de la revista que se nombran entre sí o comparten figuras.</p>
+      <div class="leer-junto-grid">
+        {% for t in lecturas %}
+        <a href="{{ site.baseurl }}/ed/{{ t.id }}/">
+          <b>{{ t.titulo | escape }}</b>
+          <span>{{ t.autor | default: "Sin firma" | escape }}</span>
+          <span>{{ t.numero }}</span>
+          {% if t.cita %}{% if t.en_este_texto %}<small class="leer-junto-lugar">En este texto</small>{% endif %}<q>{{ t.cita | escape }}</q>{% endif %}
+          {% if t.nota %}<span class="leer-junto-nota">{{ t.nota | escape }}</span>{% endif %}
+          {% if t.comunes %}<small><strong>En común</strong> {{ t.comunes | escape }}{% if t.mas %} y {{ t.mas }} más{% endif %}</small>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+{% endif %}

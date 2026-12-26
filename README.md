@@ -71,6 +71,13 @@ La página de bibliografía (`_recursos/05-biblio.md`) se genera a partir de
 python TEI/build_biblio.py
 ```
 
+El recuadro «Leer junto a…» (`_data/lecturas.json`) se arma después, a partir de esas
+páginas, con:
+
+```bash
+python TEI/lecturas.py
+```
+
 Conviene regenerar primero las visualizaciones y después la edición, porque las
 fichas enlazan a las figuras del grafo.
 

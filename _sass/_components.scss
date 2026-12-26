@@ -762,3 +762,39 @@ a.ann-work {
     ~ div .py-2:first-child { padding-top: 0; }
   }
 }
+
+// «Leer junto a…» al pie de cada texto (_data/lecturas.json).
+.leer-junto {
+  border-top: 1px solid $color-border;
+  margin-top: $spacer-3;
+  padding-top: $spacer-2;
+
+  h2 { margin: 0 0 4px; font-size: 1.3em; text-align: left; }
+  > p { margin: 0 0 $spacer-2; font-size: 14px; color: #6b655f; }
+}
+
+.leer-junto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: $spacer-2;
+
+  a {
+    display: block;
+    padding: 14px;
+    border: 1px solid $color-border;
+    border-radius: 6px;
+    color: $color-body-text;
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  a:hover, a:focus-visible { border-color: #B54545; }
+  b { display: block; margin-bottom: 3px; font-size: 17px; line-height: 1.25; color: #B54545; }
+  span { display: block; }
+  q { display: block; margin-top: 8px; font-style: italic; quotes: none; }
+  q::before, q::after { content: none; }
+  small { display: block; margin-top: 8px; font-size: 13px; color: #6b655f; }
+  .leer-junto-nota { margin-top: 8px; }
+  .leer-junto-lugar { margin-bottom: -6px; font-weight: 600; }
+}

@@ -22,6 +22,9 @@
       {{ content }}
     </div>
 
+    {% assign lectura_id = page.permalink | remove: "/ed/" | remove: "/" %}
+    {% include leer_junto.html id=lectura_id %}
+
     <nav class="container mx-auto px-2 py-2 clearfix reading-nav" aria-label="Navegación entre textos">
       {% if page.previous.url %}
       <div class="col-6 sm-width-full left mt-3">
