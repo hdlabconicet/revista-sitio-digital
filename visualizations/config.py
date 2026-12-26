@@ -170,7 +170,11 @@ NETWORK_COLORS = [
     '#d8c3a0', '#8fafc9', '#c7b3e2', '#c9b1a6', '#cbd897', '#c2c4c8',
 ]
 NETWORK_COMMUNITY_ORDER = [2, 5, 6, 0, 12, 7, 8, 3, 1, 4, 9, 11, 10]
-NETWORK_PERIOD_RAMP = ['#f0cf8f', '#e8a9b4', '#93aede']
+# One per HISTORICAL_PERIODS, in order: neighbours must be told apart in the legend.
+NETWORK_PERIOD_COLORS = [
+    '#f2d98f', '#f3bf93', '#e9a79c', '#d8c3a0', '#edb4c6', '#c7b3e2', '#a9bfe6',
+    '#9fcfd6', '#a9d3b0', '#cbd897',
+]
 NETWORK_UNKNOWN = '#c9c5bf'
 NETWORK_REGIONS = [
     'Western Europe', 'Latin America', 'North America',

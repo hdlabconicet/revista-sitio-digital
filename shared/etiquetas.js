@@ -14,6 +14,7 @@ var ETIQUETAS = (function () {
     "Long 19th Century": "Segunda mitad del siglo XIX (1848-1914)",
     "World Wars Era": "Guerras mundiales (1914-1945)",
     "Contemporary": "Contemporáneo (desde 1945)",
+    "Unknown": "Desconocido",
   };
 
   var COUNTRIES = {

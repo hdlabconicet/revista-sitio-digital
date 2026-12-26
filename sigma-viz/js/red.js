@@ -135,7 +135,10 @@ window.RedSitio = (function () {
     }
 
     function drawNodes(points, zoom, width, height) {
-      bySize.forEach(function (n) {
+      // Los atenuados van primero, para que no tapen a los destacados.
+      var dimmed = function (n) { return !!(nodeState[n] && nodeState[n].dimmed); };
+      var order = bySize.filter(dimmed).concat(bySize.filter(function (n) { return !dimmed(n); }));
+      order.forEach(function (n) {
         var state = nodeState[n];
         if (!state || state.hidden) return;
         var p = points[n], r = state.size * zoom;

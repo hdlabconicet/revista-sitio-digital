@@ -27,6 +27,16 @@
   var PERIODS = ETIQUETAS.PERIODS;
   var COUNTRIES = ETIQUETAS.COUNTRIES;
 
+  var MODES = {
+    community: { title: "Comunidades", name: function (c) { return communityNames[c] || "Comunidad " + c; } },
+    region: { title: "Regiones", name: function (r) { return ETIQUETAS.REGIONS[r] || r; } },
+    period: {
+      title: "Períodos, según el nacimiento",
+      name: function (p) { return PERIODS[p] || p; },
+      order: Object.keys(PERIODS),
+    },
+  };
+
   // Celulares: el mismo corte está en css/style.css.
   var COMPACT = window.matchMedia("(max-width: 640px), (pointer: coarse) and (max-height: 440px)");
   var UPRIGHT = window.matchMedia("(orientation: portrait)");
@@ -37,6 +47,10 @@
   var graph = null;
   var graphData = null;
   var colorMode = "community";
+  // Categoría destacada desde las referencias: la fijada con un clic o la señalada.
+  var pinnedGroup = null;
+  var hoveredGroup = null;
+  var communityNames = {};
   var hoveredNode = null;
   var selectedNode = null;
   var focusNeighbors = new Set();
@@ -53,14 +67,26 @@
     .then(function (data) { passages = data; })
     .catch(function () {});
 
+  // Cada comunidad se nombra por sus dos primeras figuras, como en «Comunidades».
+  var namesReady = fetch("../map/data/communities_data.json")
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      data.communities.forEach(function (c) {
+        communityNames[c.id] = c.id + " · " + c.members.slice(0, 2).map(function (m) { return m.name; }).join(", ");
+      });
+    })
+    .catch(function () {});
+
   fetch("data/sigma_graph.json")
     .then(function (res) { return res.json(); })
+    .then(function (data) { return namesReady.then(function () { return data; }); })
     .then(function (data) { return passagesReady.then(function () { return data; }); })
     .then(function (data) { return containerReady().then(function () { return data; }); })
     .then(function (data) {
       graphData = data;
       initGraph(data);
       initUI(data);
+      renderLegend();
       updateStats();
       applyDeepLink();
     })
@@ -193,7 +219,9 @@
   function nodeReducer(node, data) {
     if (isNodeHidden(node)) return { hidden: true };
     var focus = focusNode();
-    var dimmed = !!focus && focus !== node && !focusNeighbors.has(node);
+    var dimmed = focus
+      ? focus !== node && !focusNeighbors.has(node)
+      : !inActiveGroup(node);
     return {
       color: dimmed ? "#ebe8e4" : data.color,
       dimmed: dimmed,
@@ -206,7 +234,7 @@
     var target = graph.target(edge);
     if (isNodeHidden(source) || isNodeHidden(target)) return { hidden: true };
     var focus = focusNode();
-    if (!focus) return {};
+    if (!focus) return { hidden: !inActiveGroup(source) && !inActiveGroup(target) };
     var focused = source === focus || target === focus;
     return { hidden: !focused, focused: focused };
   }
@@ -226,14 +254,70 @@
     return false;
   }
 
+  function groupOf(node) {
+    return String(graph.getNodeAttribute(node, colorMode));
+  }
+
+  function inActiveGroup(node) {
+    var group = hoveredGroup || pinnedGroup;
+    return !group || groupOf(node) === group;
+  }
+
+  function renderLegend() {
+    var mode = MODES[colorMode], groups = {};
+    graph.forEachNode(function (key, attrs) {
+      var g = groups[groupOf(key)] || (groups[groupOf(key)] = { color: attrs.color, size: 0 });
+      g.size++;
+    });
+    var keys = Object.keys(groups).sort(function (a, b) {
+      return mode.order ? mode.order.indexOf(a) - mode.order.indexOf(b) : groups[b].size - groups[a].size;
+    });
+
+    document.getElementById("legend-title").textContent = mode.title;
+    var list = document.getElementById("legend-list");
+    list.innerHTML = "";
+    list.scrollLeft = 0;
+    keys.forEach(function (group) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.dataset.group = group;
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = '<i style="background:' + groups[group].color + '"></i><span>' +
+        esc(mode.name(group)) + '</span><b></b>';
+      btn.addEventListener("click", function () {
+        pinnedGroup = pinnedGroup === group ? null : group;
+        hoveredGroup = null;
+        list.querySelectorAll("button").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.group === pinnedGroup));
+        });
+        renderer.refresh();
+      });
+      btn.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") return;
+        hoveredGroup = group;
+        renderer.refresh();
+      });
+      btn.addEventListener("pointerleave", function () {
+        if (!hoveredGroup) return;
+        hoveredGroup = null;
+        renderer.refresh();
+      });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+
   function setColorMode(mode) {
     colorMode = mode;
+    pinnedGroup = hoveredGroup = null;
     graph.forEachNode(function (key, attrs) {
       graph.setNodeAttribute(key, "color", attrs["color_" + mode]);
     });
     document.querySelectorAll(".color-btn").forEach(function (btn) {
       btn.classList.toggle("active", btn.dataset.mode === mode);
     });
+    renderLegend();
+    updateStats();
   }
 
   function updateIssueFilter() {
@@ -408,9 +492,16 @@
 
   function updateStats() {
     if (!graph) return;
-    var visible = 0;
+    var visible = 0, byGroup = {};
     graph.forEachNode(function (key) {
-      if (!isNodeHidden(key)) visible++;
+      if (isNodeHidden(key)) return;
+      visible++;
+      byGroup[groupOf(key)] = (byGroup[groupOf(key)] || 0) + 1;
+    });
+    document.querySelectorAll("#legend-list button").forEach(function (btn) {
+      var n = byGroup[btn.dataset.group] || 0;
+      btn.querySelector("b").textContent = n;
+      btn.classList.toggle("empty", !n);
     });
     document.getElementById("visible-count").textContent =
       visible + " / " + graph.order + " nodos visibles";

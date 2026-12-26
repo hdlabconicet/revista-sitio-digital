@@ -101,16 +101,56 @@ body {
 #search-suggestions .suggestion:hover { background: #d7d5d1; }
 
 #main {
+    display: flex;
     flex: 1;
+    min-height: 0;
     position: relative;
     overflow: hidden;
 }
 
 #sigma-container {
+    position: relative;
+    flex: 1;
+    min-width: 0;
     background: #fff;
-    width: 100%;
     height: 100%;
 }
+
+/* Referencias de color: también destacan una categoría. */
+#legend {
+    flex: 0 0 250px;
+    padding: 10px 8px;
+    border-right: 1px solid #d7d5d1;
+    background: #faf9f8;
+    overflow-y: auto;
+}
+
+#legend h2 { padding: 0 6px 6px; font-size: 13px; font-weight: 600; }
+#legend ul { list-style: none; }
+
+#legend button {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    width: 100%;
+    padding: 3px 6px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: none;
+    color: #423f38;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+}
+
+#legend button:hover { background: #ebe8e4; }
+#legend button[aria-pressed="true"] { border-color: #b54545; background: #fff; color: #2b2826; font-weight: 600; }
+#legend button.empty { opacity: .45; }
+#legend i { flex: 0 0 11px; height: 11px; border: 1px solid rgba(43, 40, 38, .35); border-radius: 50%; align-self: flex-start; margin-top: 2px; }
+#legend span { flex: 1; }
+#legend b { color: #6b655f; font-weight: 400; }
 
 #detail-panel {
     position: absolute;
@@ -275,6 +315,7 @@ body {
 
     .portada #sitio-nav,
     .portada #top-bar,
+    .portada #legend,
     .portada #bottom-bar { display: none; }
     /* Lugar para el botón que la portada pone encima. */
     .portada body { padding-bottom: 56px; }
@@ -298,7 +339,14 @@ body {
     #search-input { width: 100%; padding: 9px 12px; font-size: 16px; }
     #search-suggestions .suggestion { padding: 11px 12px; font-size: 15px; }
 
-    #main { display: flex; flex-direction: column; min-height: 0; }
+    #main { flex-direction: column; }
+    /* Las referencias pasan a una tira que se desliza. */
+    #legend { flex: 0 0 auto; padding: 6px 0; border-right: 0; border-bottom: 1px solid #d7d5d1; overflow: visible; }
+    #legend h2 { display: none; }
+    #legend ul { display: flex; gap: 6px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
+    #legend ul::-webkit-scrollbar { display: none; }
+    #legend li { flex-shrink: 0; }
+    #legend button { padding: 8px 10px; border-color: #d7d5d1; background: #fff; font-size: 13px; white-space: nowrap; }
     #sigma-container { position: relative; flex: 1; min-height: 0; height: auto; }
 
     /* La ficha ocupa la parte de abajo y el grafo queda a la vista. */
@@ -349,6 +397,9 @@ body {
     #controls-top { flex-direction: row; }
     #color-toggle, #search-container { flex: 1; }
     #main { flex-direction: row; }
+    #legend { flex: 0 0 170px; padding: 4px; border-right: 1px solid #d7d5d1; border-bottom: 0; overflow-y: auto; }
+    #legend ul { display: block; padding: 0; }
+    #legend button { padding: 6px; border-color: transparent; background: none; font-size: 12px; white-space: normal; }
     #sigma-container { width: auto; min-width: 0; height: 100%; }
     #detail-panel { width: 44%; height: 100%; border-top: 0; border-left: 1px solid #d7d5d1; }
 }

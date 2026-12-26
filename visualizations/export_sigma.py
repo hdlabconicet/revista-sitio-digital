@@ -13,7 +13,7 @@ from datetime import datetime
 
 from .config import (
     ISSUE_FILES, OUTPUT_DIR, HISTORICAL_PERIODS, NETWORK_COLORS,
-    NETWORK_COMMUNITY_ORDER, NETWORK_PERIOD_RAMP, NETWORK_REGIONS, NETWORK_UNKNOWN,
+    NETWORK_COMMUNITY_ORDER, NETWORK_PERIOD_COLORS, NETWORK_REGIONS, NETWORK_UNKNOWN,
 )
 from .curation import ALIASES, EDITORS, person_role
 from .nucleo_layout import compute_nucleo, node_size
@@ -60,21 +60,11 @@ def compute_issue_presence():
     return node_issues, signers
 
 
-def blend(a, b, t):
-    """Mix two #rrggbb colours."""
-    pairs = ((int(a[i:i + 2], 16), int(b[i:i + 2], 16)) for i in (1, 3, 5))
-    return '#' + ''.join(f'{round(x + (y - x) * t):02x}' for x, y in pairs)
-
-
 def build_palettes():
     """Colours for each community, region and historical period."""
     community = dict(zip(NETWORK_COMMUNITY_ORDER, NETWORK_COLORS))
     region = dict(zip(NETWORK_REGIONS, NETWORK_COLORS))
-    start, middle, end = NETWORK_PERIOD_RAMP
-    period = {}
-    for i, (_, _, name) in enumerate(HISTORICAL_PERIODS):
-        t = i / (len(HISTORICAL_PERIODS) - 1) * 2
-        period[name] = blend(start, middle, t) if t <= 1 else blend(middle, end, t - 1)
+    period = {name: color for (_, _, name), color in zip(HISTORICAL_PERIODS, NETWORK_PERIOD_COLORS)}
     return community, region, period
 
 
