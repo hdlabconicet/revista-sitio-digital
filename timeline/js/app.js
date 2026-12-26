@@ -91,8 +91,8 @@
     document.getElementById("bio-name").textContent = fig.name;
     var meta = [];
     if (fig.birth_year) meta.push(fig.birth_year + (fig.death_year ? "\u2013" + fig.death_year : ""));
-    if (fig.country && fig.country !== "Unknown") meta.push(fig.country);
-    if (fig.period && fig.period !== "Unknown") meta.push(fig.period);
+    if (fig.country && fig.country !== "Unknown") meta.push(ETIQUETAS.COUNTRIES[fig.country] || fig.country);
+    if (fig.period && fig.period !== "Unknown") meta.push(ETIQUETAS.PERIODS[fig.period] || fig.period);
     if (fig.wikidata) meta.push('<a href="' + fig.wikidata + '" target="_blank">Wikidata</a>');
     document.getElementById("bio-meta").innerHTML = meta.join(" \u00b7 ");
 
@@ -143,7 +143,7 @@
         if (d.cited_by && d.cited_by.length) {
           var citers = document.createElement("span");
           citers.className = "issue-bar-citers";
-          citers.textContent = "by " + d.cited_by.map(function (c) { return c.name.split(" ").pop(); }).join(", ");
+          citers.textContent = "por " + d.cited_by.map(function (c) { return c.name.split(" ").pop(); }).join(", ");
           row.appendChild(label);
           row.appendChild(track);
           row.appendChild(citers);

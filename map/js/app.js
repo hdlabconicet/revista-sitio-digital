@@ -35,8 +35,8 @@
       var topNames = comm.members.slice(0, 4).map(function (m) { return esc(m.name); }).join(", ");
 
       // Period + median as secondary info
-      var periodInfo = comm.top_period;
-      if (comm.median_birth_year) periodInfo += ' (mediana ' + comm.median_birth_year + ')';
+      var periodInfo = ETIQUETAS.PERIODS[comm.top_period] || comm.top_period;
+      if (comm.median_birth_year) periodInfo += ' · mediana de nacimiento: ' + comm.median_birth_year;
 
       card.innerHTML =
         '<div class="comm-header">' +
@@ -73,7 +73,7 @@
       if (pct < 2) return;
       var color = REGION_COLORS[r] || "#c9c5bf";
       html += '<div class="region-segment" style="width:' + pct +
-        '%;background:' + color + '" data-label="' + r + ': ' + Math.round(pct) + '%"></div>';
+        '%;background:' + color + '" data-label="' + (ETIQUETAS.REGIONS[r] || r) + ': ' + Math.round(pct) + '%"></div>';
     });
     html += '</div>';
     return html;

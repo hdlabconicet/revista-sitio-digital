@@ -25,7 +25,7 @@
     Object.keys(data.region_totals).forEach(function (region) {
       var item = document.createElement("span");
       item.className = "legend-item";
-      item.innerHTML = '<span class="legend-dot" style="background:' + (colors[region] || "#c9c5bf") + '"></span>' + region;
+      item.innerHTML = '<span class="legend-dot" style="background:' + (colors[region] || "#c9c5bf") + '"></span>' + (ETIQUETAS.REGIONS[region] || region);
       legend.appendChild(item);
     });
     container.appendChild(legend);
@@ -52,7 +52,7 @@
         seg.className = "flow-segment";
         seg.style.width = pct + "%";
         seg.style.backgroundColor = colors[region] || "#c9c5bf";
-        seg.setAttribute("data-label", esc(region) + ": " + count + " (" + Math.round(pct) + "%)");
+        seg.setAttribute("data-label", (ETIQUETAS.REGIONS[region] || region) + ": " + count + " (" + Math.round(pct) + "%)");
         bar.appendChild(seg);
       });
 
